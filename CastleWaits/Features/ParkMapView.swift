@@ -196,19 +196,19 @@ struct ParkMapView: View {
     }
 
     private func recenter(animated: Bool) {
-        let region: MKCoordinateRegion
+        let cameraRegion: MKCoordinateRegion
         if let fix = location.effectiveFix, WalkingEstimator.isNearResort(fix.coordinate) || fix.isSimulated {
-            region = MKCoordinateRegion(
+            cameraRegion = MKCoordinateRegion(
                 center: fix.coordinate.clCoordinate,
                 span: MKCoordinateSpan(latitudeDelta: 0.008, longitudeDelta: 0.008)
             )
         } else {
-            region = region(for: model.mapParkFilter)
+            cameraRegion = parkRegion(for: model.mapParkFilter)
         }
         if animated {
-            withAnimation { camera = .region(region) }
+            withAnimation { camera = .region(cameraRegion) }
         } else {
-            camera = .region(region)
+            camera = .region(cameraRegion)
         }
     }
 
@@ -245,7 +245,7 @@ struct ParkMapView: View {
         }
     }
 
-    private func region(for filter: ParkFilter) -> MKCoordinateRegion {
+    private func parkRegion(for filter: ParkFilter) -> MKCoordinateRegion {
         switch filter {
         case .disneyland:
             return MKCoordinateRegion(
