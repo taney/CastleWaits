@@ -91,6 +91,7 @@ CastleWaits reads public JSON feeds directly from the device:
 
 - `https://api.themeparks.wiki/v1/destinations`
 - `https://api.themeparks.wiki/v1/entity/{id}/live`
+- `https://api.themeparks.wiki/v1/entity/{id}/children`
 - `https://api.themeparks.wiki/v1/entity/{id}/schedule`
 - `https://queue-times.com/parks/16/queue_times.json` (Disneyland Park)
 - `https://queue-times.com/parks/17/queue_times.json` (Disney California Adventure)
