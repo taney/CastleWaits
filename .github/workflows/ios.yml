@@ -1,68 +1,207 @@
-name: CastleWaits
+name: Build iOS IPA
 
-on:
+"on":
   push:
-  pull_request:
+    branches:
+      - main
+      - "cursor/**"
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
-  linux-logic-tests:
-    runs-on: ubuntu-24.04
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    outputs:
+      version: ${{ steps.package.outputs.version }}
+      build: ${{ steps.package.outputs.build }}
+      unsigned_ipa: ${{ steps.package.outputs.unsigned_ipa }}
+      xcode_version: ${{ steps.xcode.outputs.xcode_version }}
+      tests_passed: ${{ steps.tests.outputs.tests_passed }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Install Swift
-        uses: swift-actions/setup-swift@v2
-        with:
-          swift-version: "6.2"
-      - name: Run core unit tests
-        run: swift test --disable-sandbox
+      - name: Checkout
+        uses: actions/checkout@v4
 
-  ios-xcode:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Select Xcode 27.1 or newer
+      - name: Select Xcode 27.1
+        id: xcode
         run: |
           set -euo pipefail
-          ls /Applications | grep -i xcode || true
-          for candidate in \
-            /Applications/Xcode_27.2.app \
-            /Applications/Xcode_27.1.app \
-            /Applications/Xcode_27.1.1.app \
-            /Applications/Xcode.app
-          do
-            if [ -d "$candidate" ]; then
-              sudo xcode-select -s "$candidate"
-              break
+          if [ -d /Applications/Xcode_27.1.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.1.app
+          else
+            XCODE_27="$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -n 1 || true)"
+            if [ -n "${XCODE_27}" ]; then
+              sudo xcode-select -s "${XCODE_27}"
+            else
+              echo "Xcode 27.x not found in /Applications; using the runner default."
+              ls -d /Applications/Xcode*.app || true
             fi
-          done
+          fi
           xcodebuild -version
-          xcodebuild -version | grep -E 'Xcode 27\.[1-9]'
-      - name: Run unit tests
+          SDK_VERSION="$(xcrun --sdk iphoneos --show-sdk-version)"
+          echo "iphoneos SDK ${SDK_VERSION}"
+          echo "Selected $(xcode-select -p)"
+          case "${SDK_VERSION}" in
+            27.1*) ;;
+            *)
+              echo "Expected iphoneos27.1 SDK for native iPhone Duo full-screen, got ${SDK_VERSION}"
+              exit 1
+              ;;
+          esac
+          XV="$(xcodebuild -version | head -n 1)"
+          echo "xcode_version=${XV}" >> "${GITHUB_OUTPUT}"
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Stamp build number
         run: |
-          xcodebuild test \
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          path = Path("project.yml")
+          text = path.read_text()
+          old = 'CURRENT_PROJECT_VERSION: "1"'
+          new = f'CURRENT_PROJECT_VERSION: "{os.environ["GITHUB_RUN_NUMBER"]}"'
+          if old not in text:
+              raise SystemExit("CURRENT_PROJECT_VERSION stamp target not found")
+          path.write_text(text.replace(old, new, 1))
+          print(new)
+          PY
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Run unit tests
+        id: tests
+        run: |
+          set -euo pipefail
+          SIM_ID="$(xcrun simctl list devices available | awk -F '[()]' '/iPhone/ {print $2; exit}')"
+          if [ -z "${SIM_ID}" ]; then
+            echo "No available iPhone simulator"
+            xcrun simctl list devices available
+            exit 1
+          fi
+          set +e
+          xcodebuild \
             -project CastleWaits.xcodeproj \
             -scheme CastleWaits \
-            -destination 'platform=iOS Simulator,name=iPhone 17' \
-            -configuration Debug \
-            CODE_SIGNING_ALLOWED=NO
+            -destination "id=${SIM_ID}" \
+            -derivedDataPath DerivedDataTests \
+            test 2>&1 | tee test-output.log
+          STATUS=${PIPESTATUS[0]}
+          set -e
+          PASSED="$(grep -Eo 'Executed [0-9]+ tests?, with [0-9]+ failures?' test-output.log | tail -n 1 || true)"
+          echo "Unit test summary: ${PASSED:-unknown}"
+          echo "tests_passed=${PASSED:-unknown}" >> "${GITHUB_OUTPUT}"
+          exit ${STATUS}
+
       - name: Build unsigned Release app
         run: |
+          set -euo pipefail
           xcodebuild \
             -project CastleWaits.xcodeproj \
             -scheme CastleWaits \
             -configuration Release \
-            -destination 'generic/platform=iOS' \
-            -archivePath "$PWD/build/CastleWaits.xcarchive" \
-            archive \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath DerivedData \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY=""
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_ENTITLEMENTS="" \
+            ONLY_ACTIVE_ARCH=NO \
+            build
+
       - name: Package unsigned IPA
+        id: package
         run: |
-          mkdir -p Payload build/ipa
-          cp -R build/CastleWaits.xcarchive/Products/Applications/CastleWaits.app Payload/
-          ditto -c -k --keepParent Payload CastleWaits-1.0.0.ipa
-          mkdir -p /opt/cursor/artifacts || true
-          cp CastleWaits-1.0.0.ipa /opt/cursor/artifacts/CastleWaits-1.0.0.ipa || cp CastleWaits-1.0.0.ipa "$GITHUB_WORKSPACE/CastleWaits-1.0.0.ipa"
-          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Payload/CastleWaits.app/Info.plist
-          /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' Payload/CastleWaits.app/Info.plist
+          set -euo pipefail
+          APP_PATH="$(find DerivedData/Build/Products -name 'CastleWaits.app' -type d | head -n 1)"
+          if [ -z "${APP_PATH}" ]; then
+            echo "CastleWaits.app was not produced"
+            find DerivedData/Build/Products -maxdepth 4 -print
+            exit 1
+          fi
+          VERSION="$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "${APP_PATH}/Info.plist")"
+          BUILD="$(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "${APP_PATH}/Info.plist")"
+          SDK="$(/usr/libexec/PlistBuddy -c 'Print DTSDKName' "${APP_PATH}/Info.plist" || true)"
+          XCODE_BUILD="$(/usr/libexec/PlistBuddy -c 'Print DTXcodeBuild' "${APP_PATH}/Info.plist" || true)"
+          echo "App built with SDK ${SDK}, Xcode build ${XCODE_BUILD}"
+          IPA_NAME="CastleWaits-v${VERSION}-b${BUILD}-unsigned.ipa"
+          rm -rf Payload "${IPA_NAME}"
+          mkdir -p Payload
+          cp -R "${APP_PATH}" Payload/CastleWaits.app
+          zip -qry "${IPA_NAME}" Payload
+          echo "IPA_NAME=${IPA_NAME}" >> "${GITHUB_ENV}"
+          echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
+          echo "build=${BUILD}" >> "${GITHUB_OUTPUT}"
+          echo "unsigned_ipa=${IPA_NAME}" >> "${GITHUB_OUTPUT}"
+          ls -lh "${IPA_NAME}"
+          shasum -a 256 "${IPA_NAME}"
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: CastleWaits-unsigned-ipa
+          path: CastleWaits-v*-unsigned.ipa
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download unsigned IPA
+        uses: actions/download-artifact@v4
+        with:
+          name: CastleWaits-unsigned-ipa
+
+      - name: Write release notes
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+          BUILD: ${{ needs.build.outputs.build }}
+          UNSIGNED_IPA: ${{ needs.build.outputs.unsigned_ipa }}
+          XCODE_VERSION: ${{ needs.build.outputs.xcode_version }}
+          TESTS_PASSED: ${{ needs.build.outputs.tests_passed }}
+        run: |
+          set -euo pipefail
+          {
+            echo "CastleWaits ${VERSION} build ${BUILD}"
+            echo
+            echo "- Version: \`${VERSION}\`"
+            echo "- Build: \`${BUILD}\`"
+            echo "- Commit: \`${GITHUB_SHA}\`"
+            echo "- Toolchain: \`${XCODE_VERSION}\` (iphoneos27.1 SDK)"
+            echo "- Unit tests: ${TESTS_PASSED}"
+            echo "- Unsigned IPA: \`${UNSIGNED_IPA}\`"
+            echo
+            echo "Live Disneyland Park and Disney California Adventure wait times from ThemeParks.wiki and Queue-Times.com, with sorting, height-requirement grouping, ride status badges, and ride thumbnails."
+            echo
+            echo "Download the \`.ipa\` asset directly and sideload it with your signing tool. No zip wrapper is attached."
+            echo
+            echo "Powered by ThemeParks.wiki & Queue-Times.com. Not affiliated with The Walt Disney Company."
+          } > release-notes.md
+          cat release-notes.md
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ needs.build.outputs.version }}-b${{ needs.build.outputs.build }}
+          name: CastleWaits v${{ needs.build.outputs.version }} (build ${{ needs.build.outputs.build }})
+          body_path: release-notes.md
+          files: |
+            CastleWaits-v*-unsigned.ipa
+          fail_on_unmatched_files: true
+          prerelease: ${{ github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/tags/v') }}
+          make_latest: ${{ github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v') }}
+          target_commitish: ${{ github.sha }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

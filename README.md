@@ -1,14 +1,58 @@
-# CastleWaits
+<p align="center">
+  <img src="docs/images/hero.png" alt="CastleWaits for iOS — Disneyland &amp; DCA live wait times" width="100%">
+</p>
 
-Unofficial, fast wait-times companion for **Disneyland Park** and **Disney California Adventure**. Built as a cleaner alternative to the official Disneyland app: one scannable list, sort by wait or name, group by height requirement across both parks, and clear Down / Closed / Refurbishment status.
+<h1 align="center">CastleWaits for iOS</h1>
 
-- Bundle ID: `co.taney.castlewaits`
-- Version: **1.0.0 (1)**
-- UI: native SwiftUI, optimized for iPhone Duo (full-bleed, all orientations, size-class adaptive split view)
+<p align="center">
+  <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-5b8cff">
+  <img alt="Platform iOS 17+" src="https://img.shields.io/badge/platform-iOS%2017%2B-1c274c">
+  <img alt="iPhone Duo optimized" src="https://img.shields.io/badge/iPhone%20Duo-native%20layout-8b7cff">
+</p>
 
-## Live data
+**CastleWaits** is a fast, native SwiftUI companion for live ride wait times at **Disneyland Park** and **Disney California Adventure**. It puts everything you usually dig for in the official app into one scannable list: sort by wait time or name, group by height requirement across both parks, and see at a glance when a ride is **Down**, **Closed**, or under **Refurbishment**.
 
-CastleWaits refreshes **ThemeParks.wiki API v1** and **Queue-Times.com** in parallel:
+- **Bundle ID:** `co.taney.castlewaits`
+- **Version:** `1.0.0`
+- **Requires:** iOS 17 or later (iPhone and iPad)
+
+---
+
+## ⬇️ Latest build
+
+<!-- RELEASE_TABLE -->
+The unsigned IPA is attached to the [latest GitHub Release](https://github.com/taney/CastleWaits/releases/latest), built by GitHub Actions with Xcode 27.1 (iphoneos27.1 SDK).
+
+---
+
+## ✨ Features
+
+- **Both parks in one list** — switch between **Both Parks**, **Disneyland**, and **DCA**.
+- **Sort** by wait time (shortest or longest first), name, or status.
+- **Group by height requirement** across both parks, or by park, status, or no grouping.
+- **Rider-height filter** so families only see rides everyone can ride.
+- **Ride status badges** for **Operating**, **Down**, **Closed**, and **Refurbishment**.
+- **Dual-API freshness** — refreshes [ThemeParks.wiki](https://www.themeparks.wiki/) and [Queue-Times.com](https://queue-times.com/) in parallel, uses the fresher standby wait and status per ride, and shows the last-updated time of both sources in Pacific Time.
+- **Ride thumbnails** on each row and detail card, cached in memory and on disk (can be turned off in Settings).
+- **Instant search** by ride or land, and **favorites** pinned to the top.
+- **Park hours** for both parks.
+- **Single Rider** and **Lightning Lane** details when ThemeParks.wiki provides them.
+- **Themes:** Castle Night (default), Fantasyland, Tomorrowland, Haunted Mansion, and Main Street Classic.
+- **Native iPhone Duo layout** — full-bleed in all orientations with a size-class adaptive split view.
+- **Offline snapshot** bundled for previews and launches without a network connection.
+
+## 🆕 What's new in v1.0.0
+
+- Initial release of CastleWaits for iOS and iPhone Duo.
+- Live Disneyland and DCA wait times merged from ThemeParks.wiki API v1 and Queue-Times.com.
+- List view with sorting by name, wait time, or status.
+- Height-requirement grouping and rider-height filtering across both parks.
+- Down / Closed / Refurbishment status badges.
+- Ride thumbnails, favorites, search, park hours, and five Disneyland-inspired themes.
+
+## 🌐 Live data
+
+CastleWaits reads public JSON feeds directly from the device:
 
 - `https://api.themeparks.wiki/v1/destinations`
 - `https://api.themeparks.wiki/v1/entity/{id}/live`
@@ -16,34 +60,45 @@ CastleWaits refreshes **ThemeParks.wiki API v1** and **Queue-Times.com** in para
 - `https://queue-times.com/parks/16/queue_times.json` (Disneyland Park)
 - `https://queue-times.com/parks/17/queue_times.json` (Disney California Adventure)
 
-Rides are matched by park + normalized name. The fresher standby wait and open/down status wins. ThemeParks.wiki still supplies `REFURBISHMENT`, Single Rider, and Lightning Lane when those fields exist. ETag / `If-None-Match` caching is used, auto-refresh is 5 minutes, and a labeled offline snapshot is bundled for previews and no-network launches.
+Rides are matched by park and normalized name. The fresher standby wait and open/down status wins; ThemeParks.wiki supplies refurbishment, Single Rider, and Lightning Lane details when available. ETag / `If-None-Match` caching keeps refreshes light, and auto-refresh runs every 5 minutes while the app is open.
 
-Ride thumbnails come from a curated Wikipedia / Wikimedia Commons map, refreshed on demand through `https://en.wikipedia.org/api/rest_v1/page/summary/<Article_Title>` and cached in memory and on disk.
+Ride thumbnails come from a curated Wikipedia / Wikimedia Commons map, loaded through `https://en.wikipedia.org/api/rest_v1/page/summary/<Article_Title>`.
 
-## Features
+---
 
-- Both Parks / Disneyland / DCA filters
-- Sort by wait (shortest or longest), name, or status
-- Group by height requirement, park, status, or none
-- Rider-height filter for families
-- Instant search by ride or land
-- Favorites pinned to the top
-- Park hours and dual-source last-updated times in Pacific Time
-- Themes: Castle Night (default), Fantasyland, Tomorrowland, Haunted Mansion, Main Street Classic
-- Settings toggle for ride thumbnails
+## 📲 Install (sideloading the unsigned IPA)
 
-## Attribution
+The release IPA is **unsigned**, so it must be signed with your own Apple ID or a signing certificate before it will install on a device.
 
-Powered by ThemeParks.wiki & Queue-Times.com. Ride photos from Wikipedia and Wikimedia Commons. CastleWaits is not affiliated with The Walt Disney Company.
+1. Download the `CastleWaits-v1.0.0-b<build>-unsigned.ipa` asset from the [latest release](https://github.com/taney/CastleWaits/releases/latest).
+2. Sign and install it with one of:
+   - **A sideloading tool** such as SideStore, AltStore, or Sideloadly, which re-signs the IPA with your Apple ID.
+   - **A signing service** that provides a signing certificate.
+   - **Xcode:** install to a connected device from a locally built, signed copy (see [Build from source](#-build-from-source)).
+3. On the device, trust the developer profile if prompted (**Settings → General → VPN & Device Management**), then open CastleWaits.
+4. Pull to refresh, pick **Both Parks**, **Disneyland**, or **DCA**, and choose your sort and grouping from the filter options.
 
-## Build
+> Free Apple ID signatures expire after 7 days; refresh the app with your sideloading tool before then.
 
-Requires **Xcode 27.1 or 27.2**.
+---
+
+## 🛠 Build from source
+
+Requires macOS with **Xcode 27.1 or newer**. [XcodeGen](https://github.com/yonaskolb/XcodeGen) is optional; `project.yml` can regenerate the Xcode project.
 
 ```bash
 open CastleWaits.xcodeproj
 # or
-xcodebuild -project CastleWaits.xcodeproj -scheme CastleWaits -destination 'platform=iOS Simulator,name=iPhone 17'
+xcodebuild -project CastleWaits.xcodeproj -scheme CastleWaits \
+  -destination 'platform=iOS Simulator,name=iPhone 17' test
+```
+
+Build an unsigned device app:
+
+```bash
+xcodebuild -project CastleWaits.xcodeproj -scheme CastleWaits -configuration Release \
+  -sdk iphoneos -destination 'generic/platform=iOS' \
+  CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
 ```
 
 Linux / CI logic tests (no Xcode):
@@ -52,4 +107,19 @@ Linux / CI logic tests (no Xcode):
 swift test
 ```
 
-`project.yml` is included for XcodeGen if you prefer to regenerate the Xcode project.
+GitHub Actions ([`.github/workflows/ios.yml`](.github/workflows/ios.yml)) selects Xcode 27.1, verifies the iphoneos27.1 SDK, runs the unit tests on an iPhone simulator, builds the unsigned Release app, and publishes a GitHub Release with the unsigned IPA attached.
+
+---
+
+## 📝 Changelog
+
+### v1.0.0
+- Initial release: dual-API live wait times for Disneyland and DCA, sorting, height-requirement grouping, ride status badges, thumbnails, favorites, search, park hours, and Disneyland-inspired themes.
+
+---
+
+## 🙏 Attribution
+
+**Powered by [ThemeParks.wiki](https://www.themeparks.wiki/) & [Queue-Times.com](https://queue-times.com/).** Ride photos from Wikipedia and Wikimedia Commons.
+
+CastleWaits is an unofficial app and is not affiliated with, endorsed by, or sponsored by The Walt Disney Company. Disneyland, Disney California Adventure, and related names are trademarks of their respective owners.
