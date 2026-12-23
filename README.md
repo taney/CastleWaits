@@ -5,7 +5,8 @@
 <h1 align="center">CastleWaits for iOS</h1>
 
 <p align="center">
-  <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-5b8cff">
+  <img alt="Version 1.0.0 (build 2)" src="https://img.shields.io/badge/version-1.0.0%20(build%202)-5b8cff">
+  <img alt="Tests 18/18 passing" src="https://img.shields.io/badge/unit%20tests-18%2F18%20passing-3ddcb0">
   <img alt="Platform iOS 17+" src="https://img.shields.io/badge/platform-iOS%2017%2B-1c274c">
   <img alt="iPhone Duo optimized" src="https://img.shields.io/badge/iPhone%20Duo-native%20layout-8b7cff">
 </p>
@@ -13,15 +14,18 @@
 **CastleWaits** is a fast, native SwiftUI companion for live ride wait times at **Disneyland Park** and **Disney California Adventure**. It puts everything you usually dig for in the official app into one scannable list: sort by wait time or name, group by height requirement across both parks, and see at a glance when a ride is **Down**, **Closed**, or under **Refurbishment**.
 
 - **Bundle ID:** `co.taney.castlewaits`
-- **Version:** `1.0.0`
+- **Version:** `1.0.0` (build `2`)
 - **Requires:** iOS 17 or later (iPhone and iPad)
 
 ---
 
 ## ⬇️ Latest build
-
-<!-- RELEASE_TABLE -->
-The unsigned IPA is attached to the [latest GitHub Release](https://github.com/taney/CastleWaits/releases/latest), built by GitHub Actions with Xcode 27.1 (iphoneos27.1 SDK).
+| | |
+|---|---|
+| **Release** | [CastleWaits v1.0.0 (build 2)](https://github.com/taney/CastleWaits/releases/tag/v1.0.0-b2) |
+| **Direct download** | [CastleWaits-v1.0.0-b2-unsigned.ipa](https://github.com/taney/CastleWaits/releases/download/v1.0.0-b2/CastleWaits-v1.0.0-b2-unsigned.ipa) (unsigned, 862,096 bytes) |
+| **Built with** | Xcode 27.1 (build 27A9275), iphoneos27.1 SDK |
+| **Unit tests** | 18/18 passing |
 
 ---
 
@@ -70,7 +74,7 @@ Ride thumbnails come from a curated Wikipedia / Wikimedia Commons map, loaded th
 
 The release IPA is **unsigned**, so it must be signed with your own Apple ID or a signing certificate before it will install on a device.
 
-1. Download the `CastleWaits-v1.0.0-b<build>-unsigned.ipa` asset from the [latest release](https://github.com/taney/CastleWaits/releases/latest).
+1. Download [`CastleWaits-v1.0.0-b2-unsigned.ipa`](https://github.com/taney/CastleWaits/releases/download/v1.0.0-b2/CastleWaits-v1.0.0-b2-unsigned.ipa) from the [v1.0.0 (build 2) release](https://github.com/taney/CastleWaits/releases/tag/v1.0.0-b2).
 2. Sign and install it with one of:
    - **A sideloading tool** such as SideStore, AltStore, or Sideloadly, which re-signs the IPA with your Apple ID.
    - **A signing service** that provides a signing certificate.
@@ -113,7 +117,7 @@ GitHub Actions ([`.github/workflows/ios.yml`](.github/workflows/ios.yml)) select
 
 ## 📝 Changelog
 
-### v1.0.0
+### v1.0.0 (build 2)
 - Initial release: dual-API live wait times for Disneyland and DCA, sorting, height-requirement grouping, ride status badges, thumbnails, favorites, search, park hours, and Disneyland-inspired themes.
 
 ---
