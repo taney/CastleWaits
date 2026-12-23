@@ -31,6 +31,9 @@
 		A11E0002C0DE00000000000A /* RideThumbnailMemoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E0002C0DE000000000009 /* RideThumbnailMemoryStore.swift */; };
 		A11E0002C0DE00000000000C /* RideThumbnailCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E0002C0DE00000000000B /* RideThumbnailCache.swift */; };
 		A11E0002C0DE00000000000E /* RideThumbnailCacheTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E0002C0DE00000000000D /* RideThumbnailCacheTests.swift */; };
+		A11E0003C0DE000000000002 /* RefreshPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E0003C0DE000000000001 /* RefreshPolicy.swift */; };
+		A11E0003C0DE000000000004 /* RefreshPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E0003C0DE000000000003 /* RefreshPolicyTests.swift */; };
+		A11E0003C0DE000000000006 /* APIClientCacheTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E0003C0DE000000000005 /* APIClientCacheTests.swift */; };
 		997419FA4B6DC44E832B781E /* ParkModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3BE563FB3B261EF6DCD420C /* ParkModels.swift */; };
 		7BCAEB9A085F3C173F653EF1 /* FilterSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A82863173EBBE5A4125B4C8 /* FilterSheet.swift */; };
 		0FC1F691AED28E47107F500A /* RideDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68BB35A51CD33ED7B9032191 /* RideDetailView.swift */; };
@@ -103,6 +106,9 @@
 		A11E0002C0DE000000000009 /* RideThumbnailMemoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RideThumbnailMemoryStore.swift"; path = "CastleWaits/Core/Cache/RideThumbnailMemoryStore.swift"; sourceTree = SOURCE_ROOT; };
 		A11E0002C0DE00000000000B /* RideThumbnailCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RideThumbnailCache.swift"; path = "CastleWaits/Core/Cache/RideThumbnailCache.swift"; sourceTree = SOURCE_ROOT; };
 		A11E0002C0DE00000000000D /* RideThumbnailCacheTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RideThumbnailCacheTests.swift"; path = "CastleWaitsTests/RideThumbnailCacheTests.swift"; sourceTree = SOURCE_ROOT; };
+		A11E0003C0DE000000000001 /* RefreshPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RefreshPolicy.swift"; path = "CastleWaits/Core/Logic/RefreshPolicy.swift"; sourceTree = SOURCE_ROOT; };
+		A11E0003C0DE000000000003 /* RefreshPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RefreshPolicyTests.swift"; path = "CastleWaitsTests/RefreshPolicyTests.swift"; sourceTree = SOURCE_ROOT; };
+		A11E0003C0DE000000000005 /* APIClientCacheTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "APIClientCacheTests.swift"; path = "CastleWaitsTests/APIClientCacheTests.swift"; sourceTree = SOURCE_ROOT; };
 		A3BE563FB3B261EF6DCD420C /* ParkModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ParkModels.swift"; path = "CastleWaits/Core/Models/ParkModels.swift"; sourceTree = SOURCE_ROOT; };
 		5A82863173EBBE5A4125B4C8 /* FilterSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FilterSheet.swift"; path = "CastleWaits/Features/FilterSheet.swift"; sourceTree = SOURCE_ROOT; };
 		68BB35A51CD33ED7B9032191 /* RideDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RideDetailView.swift"; path = "CastleWaits/Features/RideDetailView.swift"; sourceTree = SOURCE_ROOT; };
@@ -191,6 +197,7 @@
 				A11E0001C0DE000000000001 /* AppVersion.swift */,
 				A11E0001C0DE000000000003 /* AdaptiveLayout.swift */,
 				A11E0001C0DE000000000005 /* RideSelection.swift */,
+				A11E0003C0DE000000000001 /* RefreshPolicy.swift */,
 				A11E0002C0DE000000000001 /* RideThumbnailHash.swift */,
 				A11E0002C0DE000000000003 /* RideThumbnailModels.swift */,
 				A11E0002C0DE000000000005 /* RideThumbnailNetworking.swift */,
@@ -229,6 +236,8 @@
 				EA72F8C76AB303777888E3FD /* ThemeParksDecodingTests.swift */,
 				A11E0001C0DE000000000007 /* LayoutSelectionVersionTests.swift */,
 				A11E0002C0DE00000000000D /* RideThumbnailCacheTests.swift */,
+				A11E0003C0DE000000000003 /* RefreshPolicyTests.swift */,
+				A11E0003C0DE000000000005 /* APIClientCacheTests.swift */,
 				2F3BE37A26784BE9B3BAC98D /* queuetimes-dca.json */,
 				D50654E831829414660C0723 /* queuetimes-dl.json */,
 				F6778F0C2D6271F7BCE4E875 /* themeparks-dca-live.json */,
@@ -373,6 +382,7 @@
 				A11E0001C0DE000000000002 /* Sources */,
 				A11E0001C0DE000000000004 /* Sources */,
 				A11E0001C0DE000000000006 /* Sources */,
+				A11E0003C0DE000000000002 /* Sources */,
 				A11E0002C0DE000000000002 /* Sources */,
 				A11E0002C0DE000000000004 /* Sources */,
 				A11E0002C0DE000000000006 /* Sources */,
@@ -401,6 +411,8 @@
 				F7288BB2D8057B45A67834D5 /* Sources */,
 				A11E0001C0DE000000000008 /* Sources */,
 				A11E0002C0DE00000000000E /* Sources */,
+				A11E0003C0DE000000000004 /* Sources */,
+				A11E0003C0DE000000000006 /* Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -471,7 +483,7 @@ ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = CastleWaits/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 1.0.2;
+				MARKETING_VERSION = 1.0.3;
 				PRODUCT_BUNDLE_IDENTIFIER = co.taney.castlewaits;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
@@ -492,7 +504,7 @@ ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = CastleWaits/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 1.0.2;
+				MARKETING_VERSION = 1.0.3;
 				PRODUCT_BUNDLE_IDENTIFIER = co.taney.castlewaits;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
@@ -508,7 +520,7 @@ BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0.2;
+				MARKETING_VERSION = 1.0.3;
 				PRODUCT_BUNDLE_IDENTIFIER = co.taney.castlewaits.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -524,7 +536,7 @@ BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0.2;
+				MARKETING_VERSION = 1.0.3;
 				PRODUCT_BUNDLE_IDENTIFIER = co.taney.castlewaits.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;

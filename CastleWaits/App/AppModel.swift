@@ -17,17 +17,17 @@ final class AppModel: ObservableObject {
     @AppStorage(SettingsKeys.autoRefresh) var autoRefreshEnabled = true
     @AppStorage(SettingsKeys.showThumbnails) var showThumbnails = true
 
-    private var refreshTask: Task<Void, Never>?
     private var autoRefreshTask: Task<Void, Never>?
-    private let minimumManualInterval: TimeInterval = 20
-    private var lastManualRefresh: Date?
+    private let refresher: WaitTimesRefreshController
+    private var didStart = false
 
-    init() {
+    init(loader: (() async -> ParkSnapshot)? = nil) {
         favorites = FavoritesStore.load()
+        let initial: ParkSnapshot
         if let sample = SampleSnapshot.load() {
-            snapshot = sample
+            initial = sample
         } else {
-            snapshot = ParkSnapshot(
+            initial = ParkSnapshot(
                 rides: [],
                 hours: [],
                 fetchedAt: Date(),
@@ -37,6 +37,13 @@ final class AppModel: ObservableObject {
                 isOfflineSample: true,
                 lastError: "Loading live wait times…"
             )
+        }
+        snapshot = initial
+        refresher = WaitTimesRefreshController(snapshot: initial) {
+            if let loader {
+                return await loader()
+            }
+            return await SnapshotLoader.refresh()
         }
     }
 
@@ -54,8 +61,14 @@ final class AppModel: ObservableObject {
     }
 
     func start() {
-        Task { await refresh(force: true) }
+        Task { await refresh(trigger: .launch) }
+        guard !didStart else { return }
+        didStart = true
         startAutoRefresh()
+    }
+
+    func handleSceneBecameActive() {
+        Task { await refresh(trigger: .foreground) }
     }
 
     func startAutoRefresh() {
@@ -64,19 +77,20 @@ final class AppModel: ObservableObject {
             while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: 5 * 60 * 1_000_000_000)
                 guard let self, self.autoRefreshEnabled else { continue }
-                await self.refresh(force: false)
+                await self.refresh(trigger: .automatic)
             }
         }
     }
 
     func refresh(force: Bool) async {
-        if isRefreshing { return }
-        if !force, let lastManualRefresh, Date().timeIntervalSince(lastManualRefresh) < minimumManualInterval {
-            return
-        }
+        await refresh(trigger: force ? .manual : .automatic)
+    }
+
+    func refresh(trigger: RefreshTrigger) async {
+        guard await refresher.tryBegin(trigger: trigger) else { return }
         isRefreshing = true
-        lastManualRefresh = Date()
-        let next = await SnapshotLoader.refresh()
+        let next = await refresher.loadSnapshot()
+        await refresher.finish(with: next)
         snapshot = next
         isRefreshing = false
     }

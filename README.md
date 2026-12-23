@@ -5,8 +5,8 @@
 <h1 align="center">CastleWaits for iOS</h1>
 
 <p align="center">
-  <img alt="Version 1.0.2" src="https://img.shields.io/badge/version-1.0.2-5b8cff">
-  <img alt="Tests 31/31 passing" src="https://img.shields.io/badge/unit%20tests-31%2F31%20passing-3ddcb0">
+  <img alt="Version 1.0.3" src="https://img.shields.io/badge/version-1.0.3-5b8cff">
+  <img alt="Tests 43/43 passing" src="https://img.shields.io/badge/unit%20tests-43%2F43%20passing-3ddcb0">
   <img alt="Platform iOS 17+" src="https://img.shields.io/badge/platform-iOS%2017%2B-1c274c">
   <img alt="iPhone Duo optimized" src="https://img.shields.io/badge/iPhone%20Duo-native%20layout-8b7cff">
 </p>
@@ -14,7 +14,7 @@
 **CastleWaits** is a fast, native SwiftUI companion for live ride wait times at **Disneyland Park** and **Disney California Adventure**. It puts everything you usually dig for in the official app into one scannable list: sort by wait time or name, group by height requirement across both parks, and see at a glance when a ride is **Down**, **Closed**, or under **Refurbishment**.
 
 - **Bundle ID:** `co.taney.castlewaits`
-- **Version:** `1.0.2`
+- **Version:** `1.0.3`
 - **Requires:** iOS 17 or later (iPhone and iPad)
 
 ---
@@ -25,7 +25,7 @@
 | **Release** | [CastleWaits v1.0.2 (build 6)](https://github.com/taney/CastleWaits/releases/tag/v1.0.2-b6) |
 | **Direct download** | [CastleWaits-v1.0.2-b6-unsigned.ipa](https://github.com/taney/CastleWaits/releases/download/v1.0.2-b6/CastleWaits-v1.0.2-b6-unsigned.ipa) (unsigned, 953,260 bytes) |
 | **Built with** | Xcode 27.1 (build 27A9275), iphoneos27.1 SDK |
-| **Unit tests** | 31/31 passing |
+| **Unit tests** | 43/43 passing |
 
 ---
 
@@ -45,7 +45,14 @@
 - **Native iPhone Duo layout** — full-bleed in all orientations. The unfolded inner screen uses a full-width header and a 2-column ride board; tapping a ride opens a detail sheet.
 - **Offline snapshot** bundled for previews and launches without a network connection.
 
-## 🆕 What's new in v1.0.2
+## 🆕 What's new in v1.0.3
+
+- Wait times refresh automatically on cold launch and whenever the app returns to the foreground (`scenePhase` becomes `.active`).
+- A 12-second debounce skips a second fetch only when a refresh is already running or one finished moments earlier, so launch and the first active scene do not double-fetch.
+- Existing rides stay on screen while a refresh is in flight, and the toolbar shows the subtle refreshing spinner.
+- ThemeParks.wiki and Queue-Times.com requests send persisted ETags with `If-None-Match`, reuse the cached body on HTTP 304, and still update the displayed fetch time.
+
+## What's new in v1.0.2
 
 - Persistent ride thumbnail cache: decoded images stay in memory (`NSCache`) and on disk under `Caches/RideThumbnails/`, keyed by a SHA-256 of the ride match key.
 - Resolved Wikipedia image URLs, including a 7-day negative cache for rides with no photo, persist as JSON so launches skip repeat lookups.
@@ -77,7 +84,7 @@ CastleWaits reads public JSON feeds directly from the device:
 - `https://queue-times.com/parks/16/queue_times.json` (Disneyland Park)
 - `https://queue-times.com/parks/17/queue_times.json` (Disney California Adventure)
 
-Rides are matched by park and normalized name. The fresher standby wait and open/down status wins; ThemeParks.wiki supplies refurbishment, Single Rider, and Lightning Lane details when available. ETag / `If-None-Match` caching keeps refreshes light, and auto-refresh runs every 5 minutes while the app is open.
+Rides are matched by park and normalized name. The fresher standby wait and open/down status wins; ThemeParks.wiki supplies refurbishment, Single Rider, and Lightning Lane details when available. ETag / `If-None-Match` caching keeps refreshes light. Wait times refresh on launch, whenever the app returns to the foreground, and every 5 minutes while the app stays open.
 
 Ride thumbnails come from a curated Wikipedia / Wikimedia Commons map, loaded through `https://en.wikipedia.org/api/rest_v1/page/summary/<Article_Title>`. Cached thumbnails stay on disk for 30 days so the list remains usable on spotty park Wi-Fi or offline.
 
@@ -129,6 +136,9 @@ GitHub Actions ([`.github/workflows/ios.yml`](.github/workflows/ios.yml)) select
 ---
 
 ## 📝 Changelog
+
+### v1.0.3
+- Refresh live wait times on launch and every foreground resume, with in-flight deduplication and a 12-second debounce.
 
 ### v1.0.2 (build 6)
 - Added a two-tier ride thumbnail cache (memory + disk), polite Wikimedia fetching, and Settings cache management.

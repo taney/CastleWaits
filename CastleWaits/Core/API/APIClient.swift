@@ -29,11 +29,13 @@ actor APIClient {
     static let shared = APIClient()
 
     private let session: URLSession
+    private let cacheDirectory: URL?
     private var memoryCache: [String: CachedHTTPResponse] = [:]
     private let decoder: JSONDecoder
 
-    init(session: URLSession = .shared) {
+    init(session: URLSession = .shared, cacheDirectory: URL? = nil) {
         self.session = session
+        self.cacheDirectory = cacheDirectory
         self.decoder = JSONDecoder()
     }
 
@@ -72,8 +74,11 @@ actor APIClient {
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
         request.setValue("application/json", forHTTPHeaderField: "Accept")
-        request.setValue(userAgent ?? "CastleWaits/1.0 (iOS wait times)", forHTTPHeaderField: "User-Agent")
+        request.setValue(userAgent ?? "CastleWaits/1.0.3 (iOS wait times)", forHTTPHeaderField: "User-Agent")
         request.cachePolicy = .reloadIgnoringLocalCacheData
+        if memoryCache[url.absoluteString] == nil {
+            _ = loadPersisted(url: url)
+        }
         if let cached = memoryCache[url.absoluteString], let etag = cached.etag {
             request.setValue(etag, forHTTPHeaderField: "If-None-Match")
         }
@@ -83,8 +88,16 @@ actor APIClient {
             throw APIClientError.emptyBody
         }
 
-        if http.statusCode == 304, let cached = memoryCache[url.absoluteString] {
-            return cached.data
+        if http.statusCode == 304 {
+            if let cached = memoryCache[url.absoluteString] ?? loadPersisted(url: url) {
+                memoryCache[url.absoluteString] = CachedHTTPResponse(
+                    data: cached.data,
+                    etag: cached.etag,
+                    fetchedAt: Date()
+                )
+                return cached.data
+            }
+            throw APIClientError.emptyBody
         }
         if http.statusCode == 429 {
             let retry = http.value(forHTTPHeaderField: "Retry-After").flatMap(Int.init)
@@ -110,8 +123,11 @@ actor APIClient {
         guard let folder = cacheFolder() else { return }
         let key = cacheKey(for: url)
         try? data.write(to: folder.appendingPathComponent("\(key).json"), options: .atomic)
+        let etagURL = folder.appendingPathComponent("\(key).etag")
         if let etag {
-            try? etag.data(using: .utf8)?.write(to: folder.appendingPathComponent("\(key).etag"), options: .atomic)
+            try? etag.data(using: .utf8)?.write(to: etagURL, options: .atomic)
+        } else {
+            try? FileManager.default.removeItem(at: etagURL)
         }
     }
 
@@ -128,6 +144,10 @@ actor APIClient {
     }
 
     private func cacheFolder() -> URL? {
+        if let cacheDirectory {
+            try? FileManager.default.createDirectory(at: cacheDirectory, withIntermediateDirectories: true)
+            return cacheDirectory
+        }
         let base = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first
         guard let folder = base?.appendingPathComponent("CastleWaitsHTTP", isDirectory: true) else { return nil }
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)

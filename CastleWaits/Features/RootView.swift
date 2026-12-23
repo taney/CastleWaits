@@ -3,6 +3,7 @@ import SwiftUI
 struct RootView: View {
     @EnvironmentObject private var model: AppModel
     @Environment(\.castleTheme) private var theme
+    @Environment(\.scenePhase) private var scenePhase
     @State private var showSettings = false
     @State private var showFilters = false
 
@@ -37,6 +38,11 @@ struct RootView: View {
         }
         .background(theme.background.ignoresSafeArea())
         .task { model.start() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active {
+                model.handleSceneBecameActive()
+            }
+        }
         .sheet(isPresented: $showSettings) {
             SettingsView()
                 .environmentObject(model)
