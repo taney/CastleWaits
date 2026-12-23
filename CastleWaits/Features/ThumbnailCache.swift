@@ -4,75 +4,76 @@ import UIKit
 #endif
 import SwiftUI
 
-actor ThumbnailCache {
-    static let shared = ThumbnailCache()
+#if canImport(UIKit)
+/// Front-most decoded image cache so rows and the detail sheet can paint immediately.
+final class RideThumbnailUIImageStore: @unchecked Sendable {
+    static let shared = RideThumbnailUIImageStore()
 
-    private var memory: [String: Data] = [:]
-    private var resolvedURL: [String: URL] = [:]
+    private let cache = NSCache<NSString, UIImage>()
 
-    func imageData(for ride: Ride) async -> Data? {
-        let key = ride.matchKey
-        if let cached = memory[key] { return cached }
-        if let disk = loadDisk(key: key) {
-            memory[key] = disk
-            return disk
-        }
-
-        let url = await resolveURL(for: ride)
-        guard let url else { return nil }
-        do {
-            var request = URLRequest(url: url)
-            request.setValue("CastleWaits/1.0 (iOS; ride thumbnails)", forHTTPHeaderField: "User-Agent")
-            let (data, response) = try await URLSession.shared.data(for: request)
-            guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode), !data.isEmpty else {
-                return nil
-            }
-            memory[key] = data
-            saveDisk(key: key, data: data)
-            return data
-        } catch {
-            return nil
-        }
+    init(countLimit: Int = RideThumbnailCacheConfig.memoryCountLimit) {
+        cache.countLimit = countLimit
+        cache.name = "CastleWaits.RideThumbnailImages"
     }
 
-    private func resolveURL(for ride: Ride) async -> URL? {
-        if let cached = resolvedURL[ride.matchKey] { return cached }
-        if let title = ride.wikipediaTitle {
-            if let summary = try? await APIClient.shared.fetchWikipediaSummary(title: title) {
-                if let source = summary.thumbnail?.source ?? summary.originalimage?.source,
-                   let url = URL(string: source) {
-                    resolvedURL[ride.matchKey] = url
-                    return url
-                }
-            }
+    func image(for key: String) -> UIImage? {
+        cache.object(forKey: key as NSString)
+    }
+
+    func store(_ image: UIImage, for key: String) {
+        cache.setObject(image, forKey: key as NSString)
+    }
+
+    func removeAll() {
+        cache.removeAllObjects()
+    }
+}
+#endif
+
+enum ThumbnailCache {
+    static func cachedUIImage(for ride: Ride) -> UIImage? {
+        #if canImport(UIKit)
+        if let image = RideThumbnailUIImageStore.shared.image(for: ride.matchKey) {
+            return image
         }
-        if let fallback = ride.fallbackImageURL {
-            resolvedURL[ride.matchKey] = fallback
-            return fallback
+        if let data = RideThumbnailCache.shared.memoryData(for: ride),
+           let image = UIImage(data: data) {
+            RideThumbnailUIImageStore.shared.store(image, for: ride.matchKey)
+            return image
         }
         return nil
+        #else
+        return nil
+        #endif
     }
 
-    private func cacheFolder() -> URL? {
-        let base = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first
-        guard let folder = base?.appendingPathComponent("CastleWaitsThumbs", isDirectory: true) else { return nil }
-        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        return folder
+    static func uiImage(for ride: Ride) async -> UIImage? {
+        #if canImport(UIKit)
+        if let cached = cachedUIImage(for: ride) {
+            return cached
+        }
+        guard let data = await RideThumbnailCache.shared.imageData(for: ride),
+              let image = UIImage(data: data) else {
+            return nil
+        }
+        RideThumbnailUIImageStore.shared.store(image, for: ride.matchKey)
+        return image
+        #else
+        return nil
+        #endif
     }
 
-    private func fileURL(for key: String) -> URL? {
-        let safe = key.replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "|", with: "_")
-        return cacheFolder()?.appendingPathComponent("\(safe).img")
+    static func stats() async -> RideThumbnailCacheStats {
+        await RideThumbnailCache.shared.stats()
     }
 
-    private func loadDisk(key: String) -> Data? {
-        guard let url = fileURL(for: key) else { return nil }
-        return try? Data(contentsOf: url)
-    }
-
-    private func saveDisk(key: String, data: Data) {
-        guard let url = fileURL(for: key) else { return }
-        try? data.write(to: url, options: .atomic)
+    static func clear() async {
+        await RideThumbnailCache.shared.clear()
+        #if canImport(UIKit)
+        RideThumbnailUIImageStore.shared.removeAll()
+        #endif
+        RideThumbnailMemoryStore.shared.removeAll()
+        NotificationCenter.default.post(name: .rideThumbnailCacheDidClear, object: nil)
     }
 }
 
@@ -82,6 +83,17 @@ struct RideThumbnailView: View {
     var fillsWidth: Bool = false
     @Environment(\.castleTheme) private var theme
     @State private var image: Image?
+
+    init(ride: Ride, size: CGFloat, fillsWidth: Bool = false) {
+        self.ride = ride
+        self.size = size
+        self.fillsWidth = fillsWidth
+        #if canImport(UIKit)
+        if let cached = ThumbnailCache.cachedUIImage(for: ride) {
+            _image = State(initialValue: Image(uiImage: cached))
+        }
+        #endif
+    }
 
     var body: some View {
         ZStack {
@@ -104,8 +116,12 @@ struct RideThumbnailView: View {
             RoundedRectangle(cornerRadius: fillsWidth ? 24 : size * 0.22, style: .continuous)
                 .stroke(theme.stroke, lineWidth: 1)
         )
-        .task(id: ride.id) {
+        .task(id: ride.matchKey) {
             await load()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .rideThumbnailCacheDidClear)) { _ in
+            image = nil
+            Task { await load() }
         }
     }
 
@@ -114,11 +130,19 @@ struct RideThumbnailView: View {
     }
 
     private func load() async {
-        guard let data = await ThumbnailCache.shared.imageData(for: ride) else { return }
         #if canImport(UIKit)
-        if let uiImage = UIImage(data: data) {
+        if let cached = ThumbnailCache.cachedUIImage(for: ride) {
+            image = Image(uiImage: cached)
+        } else {
+            image = nil
+        }
+        if let uiImage = await ThumbnailCache.uiImage(for: ride) {
             image = Image(uiImage: uiImage)
         }
         #endif
     }
+}
+
+extension Notification.Name {
+    static let rideThumbnailCacheDidClear = Notification.Name("CastleWaits.rideThumbnailCacheDidClear")
 }

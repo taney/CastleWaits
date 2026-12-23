@@ -60,7 +60,7 @@ actor APIClient {
         guard let url = ImageCatalog.wikipediaSummaryURL(for: title) else {
             throw APIClientError.invalidURL
         }
-        return try await getJSON(WikipediaSummary.self, url: url, userAgent: "CastleWaits/1.0 (iOS; ride thumbnails)")
+        return try await getJSON(WikipediaSummary.self, url: url, userAgent: RideThumbnailCacheConfig.userAgent)
     }
 
     func getJSON<T: Decodable>(_ type: T.Type, url: URL, userAgent: String? = nil) async throws -> T {
