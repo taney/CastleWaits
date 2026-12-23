@@ -5,8 +5,8 @@
 <h1 align="center">CastleWaits for iOS</h1>
 
 <p align="center">
-  <img alt="Version 1.0.0 (build 2)" src="https://img.shields.io/badge/version-1.0.0%20(build%202)-5b8cff">
-  <img alt="Tests 18/18 passing" src="https://img.shields.io/badge/unit%20tests-18%2F18%20passing-3ddcb0">
+  <img alt="Version 1.0.1" src="https://img.shields.io/badge/version-1.0.1-5b8cff">
+  <img alt="Tests 22/22 passing" src="https://img.shields.io/badge/unit%20tests-22%2F22%20passing-3ddcb0">
   <img alt="Platform iOS 17+" src="https://img.shields.io/badge/platform-iOS%2017%2B-1c274c">
   <img alt="iPhone Duo optimized" src="https://img.shields.io/badge/iPhone%20Duo-native%20layout-8b7cff">
 </p>
@@ -14,7 +14,7 @@
 **CastleWaits** is a fast, native SwiftUI companion for live ride wait times at **Disneyland Park** and **Disney California Adventure**. It puts everything you usually dig for in the official app into one scannable list: sort by wait time or name, group by height requirement across both parks, and see at a glance when a ride is **Down**, **Closed**, or under **Refurbishment**.
 
 - **Bundle ID:** `co.taney.castlewaits`
-- **Version:** `1.0.0` (build `2`)
+- **Version:** `1.0.1`
 - **Requires:** iOS 17 or later (iPhone and iPad)
 
 ---
@@ -42,10 +42,16 @@
 - **Park hours** for both parks.
 - **Single Rider** and **Lightning Lane** details when ThemeParks.wiki provides them.
 - **Themes:** Castle Night (default), Fantasyland, Tomorrowland, Haunted Mansion, and Main Street Classic.
-- **Native iPhone Duo layout** — full-bleed in all orientations with a size-class adaptive split view.
+- **Native iPhone Duo layout** — full-bleed in all orientations. The unfolded inner screen uses a full-width header and a 2-column ride board; tapping a ride opens a detail sheet.
 - **Offline snapshot** bundled for previews and launches without a network connection.
 
-## 🆕 What's new in v1.0.0
+## 🆕 What's new in v1.0.1
+
+- Full-width iPhone Duo inner-screen layout with a compact header and 2-column ride board.
+- Reliable tap-to-open ride details in a sheet, including Lightning Lane, height, and dual-source timestamps.
+- Footer and Settings → About read `CFBundleShortVersionString` and `CFBundleVersion` from the app bundle.
+
+## What's new in v1.0.0
 
 - Initial release of CastleWaits for iOS and iPhone Duo.
 - Live Disneyland and DCA wait times merged from ThemeParks.wiki API v1 and Queue-Times.com.
@@ -116,6 +122,9 @@ GitHub Actions ([`.github/workflows/ios.yml`](.github/workflows/ios.yml)) select
 ---
 
 ## 📝 Changelog
+
+### v1.0.1
+- Replaced the cramped Duo split view with a full-width adaptive ride board, fixed ride selection, unstuck section headers, and dynamic version/build display.
 
 ### v1.0.0 (build 2)
 - Initial release: dual-API live wait times for Disneyland and DCA, sorting, height-requirement grouping, ride status badges, thumbnails, favorites, search, park hours, and Disneyland-inspired themes.
