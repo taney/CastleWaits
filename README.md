@@ -22,8 +22,8 @@
 ## ⬇️ Latest build
 | | |
 |---|---|
-| **Release** | [CastleWaits v1.0.1 (build 4)](https://github.com/taney/CastleWaits/releases/tag/v1.0.1-b4) |
-| **Direct download** | [CastleWaits-v1.0.1-b4-unsigned.ipa](https://github.com/taney/CastleWaits/releases/download/v1.0.1-b4/CastleWaits-v1.0.1-b4-unsigned.ipa) (unsigned, 885,859 bytes) |
+| **Release** | [CastleWaits v1.0.2 (build 6)](https://github.com/taney/CastleWaits/releases/tag/v1.0.2-b6) |
+| **Direct download** | [CastleWaits-v1.0.2-b6-unsigned.ipa](https://github.com/taney/CastleWaits/releases/download/v1.0.2-b6/CastleWaits-v1.0.2-b6-unsigned.ipa) (unsigned, 953,260 bytes) |
 | **Built with** | Xcode 27.1 (build 27A9275), iphoneos27.1 SDK |
 | **Unit tests** | 31/31 passing |
 
@@ -87,7 +87,7 @@ Ride thumbnails come from a curated Wikipedia / Wikimedia Commons map, loaded th
 
 The release IPA is **unsigned**, so it must be signed with your own Apple ID or a signing certificate before it will install on a device.
 
-1. Download [`CastleWaits-v1.0.1-b4-unsigned.ipa`](https://github.com/taney/CastleWaits/releases/download/v1.0.1-b4/CastleWaits-v1.0.1-b4-unsigned.ipa) from the [v1.0.1 (build 4) release](https://github.com/taney/CastleWaits/releases/tag/v1.0.1-b4).
+1. Download [`CastleWaits-v1.0.2-b6-unsigned.ipa`](https://github.com/taney/CastleWaits/releases/download/v1.0.2-b6/CastleWaits-v1.0.2-b6-unsigned.ipa) from the [v1.0.2 (build 6) release](https://github.com/taney/CastleWaits/releases/tag/v1.0.2-b6).
 2. Sign and install it with one of:
    - **A sideloading tool** such as SideStore, AltStore, or Sideloadly, which re-signs the IPA with your Apple ID.
    - **A signing service** that provides a signing certificate.
@@ -130,7 +130,7 @@ GitHub Actions ([`.github/workflows/ios.yml`](.github/workflows/ios.yml)) select
 
 ## 📝 Changelog
 
-### v1.0.2
+### v1.0.2 (build 6)
 - Added a two-tier ride thumbnail cache (memory + disk), polite Wikimedia fetching, and Settings cache management.
 
 ### v1.0.1 (build 4)
