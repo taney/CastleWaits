@@ -22,10 +22,10 @@
 ## ⬇️ Latest build
 | | |
 |---|---|
-| **Release** | [CastleWaits v1.0.0 (build 2)](https://github.com/taney/CastleWaits/releases/tag/v1.0.0-b2) |
-| **Direct download** | [CastleWaits-v1.0.0-b2-unsigned.ipa](https://github.com/taney/CastleWaits/releases/download/v1.0.0-b2/CastleWaits-v1.0.0-b2-unsigned.ipa) (unsigned, 862,096 bytes) |
+| **Release** | [CastleWaits v1.0.1 (build 4)](https://github.com/taney/CastleWaits/releases/tag/v1.0.1-b4) |
+| **Direct download** | [CastleWaits-v1.0.1-b4-unsigned.ipa](https://github.com/taney/CastleWaits/releases/download/v1.0.1-b4/CastleWaits-v1.0.1-b4-unsigned.ipa) (unsigned, 885,859 bytes) |
 | **Built with** | Xcode 27.1 (build 27A9275), iphoneos27.1 SDK |
-| **Unit tests** | 18/18 passing |
+| **Unit tests** | 22/22 passing |
 
 ---
 
@@ -80,7 +80,7 @@ Ride thumbnails come from a curated Wikipedia / Wikimedia Commons map, loaded th
 
 The release IPA is **unsigned**, so it must be signed with your own Apple ID or a signing certificate before it will install on a device.
 
-1. Download [`CastleWaits-v1.0.0-b2-unsigned.ipa`](https://github.com/taney/CastleWaits/releases/download/v1.0.0-b2/CastleWaits-v1.0.0-b2-unsigned.ipa) from the [v1.0.0 (build 2) release](https://github.com/taney/CastleWaits/releases/tag/v1.0.0-b2).
+1. Download [`CastleWaits-v1.0.1-b4-unsigned.ipa`](https://github.com/taney/CastleWaits/releases/download/v1.0.1-b4/CastleWaits-v1.0.1-b4-unsigned.ipa) from the [v1.0.1 (build 4) release](https://github.com/taney/CastleWaits/releases/tag/v1.0.1-b4).
 2. Sign and install it with one of:
    - **A sideloading tool** such as SideStore, AltStore, or Sideloadly, which re-signs the IPA with your Apple ID.
    - **A signing service** that provides a signing certificate.
@@ -123,7 +123,7 @@ GitHub Actions ([`.github/workflows/ios.yml`](.github/workflows/ios.yml)) select
 
 ## 📝 Changelog
 
-### v1.0.1
+### v1.0.1 (build 4)
 - Replaced the cramped Duo split view with a full-width adaptive ride board, fixed ride selection, unstuck section headers, and dynamic version/build display.
 
 ### v1.0.0 (build 2)
