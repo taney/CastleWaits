@@ -11,7 +11,6 @@ final class AppModel: ObservableObject {
     @Published var sort: RideSort = .waitAscending
     @Published var grouping: RideGrouping = .none
     @Published var searchText = ""
-    @Published var selectedRideID: String?
     @Published var favorites: Set<String>
     @Published var showSourcePopover = false
 
@@ -52,10 +51,6 @@ final class AppModel: ObservableObject {
             grouping: grouping,
             favorites: favorites
         )
-    }
-
-    var selectedRide: Ride? {
-        snapshot.rides.first(where: { $0.id == selectedRideID })
     }
 
     func start() {

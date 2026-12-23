@@ -5,6 +5,8 @@ struct RideRowView: View {
     @Environment(\.castleTheme) private var theme
     var ride: Ride
     var showThumbnail: Bool
+    var usesCardChrome: Bool = false
+    var onSelect: () -> Void
 
     var body: some View {
         HStack(alignment: .center, spacing: 10) {
@@ -14,34 +16,67 @@ struct RideRowView: View {
                 Image(systemName: model.favorites.contains(ride.id) ? "star.fill" : "star")
                     .foregroundStyle(model.favorites.contains(ride.id) ? theme.favorite : theme.textSecondary)
                     .font(.body)
+                    .frame(width: 28, height: 36)
+                    .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.borderless)
             .accessibilityLabel(model.favorites.contains(ride.id) ? "Unpin favorite" : "Pin favorite")
 
-            if showThumbnail {
-                RideThumbnailView(ride: ride, size: 48)
-            }
+            Button(action: onSelect) {
+                HStack(alignment: .center, spacing: 10) {
+                    if showThumbnail {
+                        RideThumbnailView(ride: ride, size: usesCardChrome ? 44 : 48)
+                    }
 
-            VStack(alignment: .leading, spacing: 4) {
-                Text(ride.name)
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(theme.textPrimary)
-                    .lineLimit(2)
-                HStack(spacing: 6) {
-                    badge(ride.park.rawValue, color: theme.accent)
-                    badge(ride.height.badge, color: theme.accentSoft)
-                    Text(ride.land)
-                        .font(.caption2)
-                        .foregroundStyle(theme.textSecondary)
-                        .lineLimit(1)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(ride.name)
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(theme.textPrimary)
+                            .lineLimit(usesCardChrome ? 1 : 2)
+                            .multilineTextAlignment(.leading)
+                        HStack(spacing: 6) {
+                            badge(ride.park.rawValue, color: theme.accent)
+                            badge(ride.height.badge, color: theme.accentSoft)
+                            Text(ride.land)
+                                .font(.caption2)
+                                .foregroundStyle(theme.textSecondary)
+                                .lineLimit(1)
+                        }
+                    }
+
+                    Spacer(minLength: 8)
+                    statusPill
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
             }
-
-            Spacer(minLength: 8)
-            statusPill
+            .buttonStyle(.plain)
+            .accessibilityLabel(accessibilitySummary)
+            .accessibilityHint("Shows wait time, Lightning Lane, and height details")
         }
-        .padding(.vertical, 6)
+        .padding(.horizontal, usesCardChrome ? 10 : 4)
+        .padding(.vertical, usesCardChrome ? 8 : 6)
+        .background {
+            if usesCardChrome {
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(theme.surface)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                            .stroke(theme.stroke, lineWidth: 1)
+                    )
+            }
+        }
         .contentShape(Rectangle())
+    }
+
+    private var accessibilitySummary: String {
+        "\(ride.name), \(ride.park.displayName), \(waitAccessibility)"
+    }
+
+    private var waitAccessibility: String {
+        if ride.status != .operating { return ride.status.displayName }
+        if let wait = ride.standbyWaitMinutes { return "\(wait) minute wait" }
+        return "Open"
     }
 
     private var statusPill: some View {

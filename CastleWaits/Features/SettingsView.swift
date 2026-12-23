@@ -26,7 +26,7 @@ struct SettingsView: View {
                     }
                 }
                 Section("About") {
-                    labeled("Version", "v\(versionText) (\(buildText))")
+                    labeled("Version", AppVersion.fromBundle())
                     Text("CastleWaits is an unofficial companion for Disneyland Resort wait times. It is not affiliated with The Walt Disney Company.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
@@ -54,14 +54,6 @@ struct SettingsView: View {
         .onChange(of: autoRefresh) { _, newValue in
             model.autoRefreshEnabled = newValue
         }
-    }
-
-    private var versionText: String {
-        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
-    }
-
-    private var buildText: String {
-        Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
     }
 
     private func labeled(_ title: String, _ value: String) -> some View {

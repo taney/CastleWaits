@@ -3,7 +3,12 @@ import SwiftUI
 struct RideDetailView: View {
     @EnvironmentObject private var model: AppModel
     @Environment(\.castleTheme) private var theme
+    @Environment(\.dismiss) private var dismiss
     var ride: Ride
+
+    private var liveRide: Ride {
+        RideSelection.resolved(ride, in: model.snapshot.rides)
+    }
 
     var body: some View {
         ScrollView {
@@ -16,24 +21,30 @@ struct RideDetailView: View {
                 sourceCard
             }
             .padding(20)
+            .frame(maxWidth: 720)
+            .frame(maxWidth: .infinity)
         }
         .background(theme.background.ignoresSafeArea())
-        .navigationTitle(ride.name)
+        .navigationTitle(liveRide.name)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Done") { dismiss() }
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
-                    model.toggleFavorite(ride)
+                    model.toggleFavorite(liveRide)
                 } label: {
-                    Image(systemName: model.favorites.contains(ride.id) ? "star.fill" : "star")
+                    Image(systemName: model.favorites.contains(liveRide.id) ? "star.fill" : "star")
                 }
+                .accessibilityLabel(model.favorites.contains(liveRide.id) ? "Unpin favorite" : "Pin favorite")
             }
         }
     }
 
     private var hero: some View {
         ZStack(alignment: .bottomLeading) {
-            RideThumbnailView(ride: ride, size: 220, fillsWidth: true)
+            RideThumbnailView(ride: liveRide, size: 220, fillsWidth: true)
                 .frame(maxWidth: .infinity)
                 .frame(height: 220)
                 .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
@@ -46,32 +57,32 @@ struct RideDetailView: View {
 
     private var titleBlock: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(ride.name)
+            Text(liveRide.name)
                 .font(.title2.weight(.bold))
                 .foregroundStyle(theme.textPrimary)
-            Text("\(ride.park.displayName) · \(ride.land)")
+            Text("\(liveRide.park.displayName) · \(liveRide.land)")
                 .foregroundStyle(theme.textSecondary)
         }
     }
 
     private var statusCard: some View {
         card("Status") {
-            labeled("Current", ride.status.displayName)
+            labeled("Current", liveRide.status.displayName)
             labeled("Standby wait", waitLabel)
-            labeled("Winning source", ride.winningSource.rawValue)
-            labeled("Last updated", "\(ISO8601.formatDateTimePT(ride.lastUpdated)) PT")
+            labeled("Winning source", liveRide.winningSource.rawValue)
+            labeled("Last updated", "\(ISO8601.formatDateTimePT(liveRide.lastUpdated)) PT")
         }
     }
 
     private var queueCard: some View {
         card("Queues") {
             labeled("Standby", waitLabel)
-            if ride.hasSingleRider {
-                labeled("Single Rider", ride.singleRiderWaitMinutes.map { "\($0) min" } ?? "Available")
+            if liveRide.hasSingleRider {
+                labeled("Single Rider", liveRide.singleRiderWaitMinutes.map { "\($0) min" } ?? "Available")
             } else {
                 labeled("Single Rider", "Not offered")
             }
-            if let lane = ride.lightningLane {
+            if let lane = liveRide.lightningLane {
                 labeled(lane.kind == .individual ? "Lightning Lane (paid)" : "Lightning Lane", lightningLabel(lane))
             } else {
                 labeled("Lightning Lane", "Not reported")
@@ -81,8 +92,8 @@ struct RideDetailView: View {
 
     private var heightCard: some View {
         card("Height requirement") {
-            labeled("Minimum", ride.height.minimumInches.map { "\($0)\" (\(ride.height.centimeters ?? 0) cm)+" } ?? "Any height")
-            if let notes = ride.height.notes {
+            labeled("Minimum", liveRide.height.minimumInches.map { "\($0)\" (\(liveRide.height.centimeters ?? 0) cm)+" } ?? "Any height")
+            if let notes = liveRide.height.notes {
                 Text(notes)
                     .font(.subheadline)
                     .foregroundStyle(theme.textSecondary)
@@ -94,7 +105,7 @@ struct RideDetailView: View {
         card("Sources") {
             labeled("ThemeParks.wiki", themeParksLine)
             labeled("Queue-Times.com", queueTimesLine)
-            labeled("Displayed wait/status from", ride.winningSource.rawValue)
+            labeled("Displayed wait/status from", liveRide.winningSource.rawValue)
             Text("Refurbishment, Single Rider, and Lightning Lane stay with ThemeParks.wiki when that feed reports them.")
                 .font(.caption)
                 .foregroundStyle(theme.textSecondary)
@@ -102,22 +113,22 @@ struct RideDetailView: View {
     }
 
     private var waitLabel: String {
-        if ride.status != .operating { return ride.status.displayName }
-        if let wait = ride.standbyWaitMinutes { return "\(wait) min" }
+        if liveRide.status != .operating { return liveRide.status.displayName }
+        if let wait = liveRide.standbyWaitMinutes { return "\(wait) min" }
         return "Open"
     }
 
     private var themeParksLine: String {
-        let stamp = ISO8601.formatDateTimePT(ride.themeParksLastUpdated)
-        let status = ride.themeParksStatus?.displayName ?? "—"
-        let wait = ride.themeParksWaitMinutes.map { "\($0) min" } ?? "—"
+        let stamp = ISO8601.formatDateTimePT(liveRide.themeParksLastUpdated)
+        let status = liveRide.themeParksStatus?.displayName ?? "—"
+        let wait = liveRide.themeParksWaitMinutes.map { "\($0) min" } ?? "—"
         return "\(status) · \(wait) · \(stamp) PT"
     }
 
     private var queueTimesLine: String {
-        let stamp = ISO8601.formatDateTimePT(ride.queueTimesLastUpdated)
-        let open = ride.queueTimesIsOpen.map { $0 ? "Open" : "Closed" } ?? "—"
-        let wait = ride.queueTimesWaitMinutes.map { "\($0) min" } ?? "—"
+        let stamp = ISO8601.formatDateTimePT(liveRide.queueTimesLastUpdated)
+        let open = liveRide.queueTimesIsOpen.map { $0 ? "Open" : "Closed" } ?? "—"
+        let wait = liveRide.queueTimesWaitMinutes.map { "\($0) min" } ?? "—"
         return "\(open) · \(wait) · \(stamp) PT"
     }
 
