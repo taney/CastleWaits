@@ -5,8 +5,8 @@
 <h1 align="center">CastleWaits for iOS</h1>
 
 <p align="center">
-  <img alt="Version 1.0.1" src="https://img.shields.io/badge/version-1.0.1-5b8cff">
-  <img alt="Tests 22/22 passing" src="https://img.shields.io/badge/unit%20tests-22%2F22%20passing-3ddcb0">
+  <img alt="Version 1.0.2" src="https://img.shields.io/badge/version-1.0.2-5b8cff">
+  <img alt="Tests 31/31 passing" src="https://img.shields.io/badge/unit%20tests-31%2F31%20passing-3ddcb0">
   <img alt="Platform iOS 17+" src="https://img.shields.io/badge/platform-iOS%2017%2B-1c274c">
   <img alt="iPhone Duo optimized" src="https://img.shields.io/badge/iPhone%20Duo-native%20layout-8b7cff">
 </p>
@@ -14,7 +14,7 @@
 **CastleWaits** is a fast, native SwiftUI companion for live ride wait times at **Disneyland Park** and **Disney California Adventure**. It puts everything you usually dig for in the official app into one scannable list: sort by wait time or name, group by height requirement across both parks, and see at a glance when a ride is **Down**, **Closed**, or under **Refurbishment**.
 
 - **Bundle ID:** `co.taney.castlewaits`
-- **Version:** `1.0.1`
+- **Version:** `1.0.2`
 - **Requires:** iOS 17 or later (iPhone and iPad)
 
 ---
@@ -25,7 +25,7 @@
 | **Release** | [CastleWaits v1.0.1 (build 4)](https://github.com/taney/CastleWaits/releases/tag/v1.0.1-b4) |
 | **Direct download** | [CastleWaits-v1.0.1-b4-unsigned.ipa](https://github.com/taney/CastleWaits/releases/download/v1.0.1-b4/CastleWaits-v1.0.1-b4-unsigned.ipa) (unsigned, 885,859 bytes) |
 | **Built with** | Xcode 27.1 (build 27A9275), iphoneos27.1 SDK |
-| **Unit tests** | 22/22 passing |
+| **Unit tests** | 31/31 passing |
 
 ---
 
@@ -37,7 +37,7 @@
 - **Rider-height filter** so families only see rides everyone can ride.
 - **Ride status badges** for **Operating**, **Down**, **Closed**, and **Refurbishment**.
 - **Dual-API freshness** — refreshes [ThemeParks.wiki](https://www.themeparks.wiki/) and [Queue-Times.com](https://queue-times.com/) in parallel, uses the fresher standby wait and status per ride, and shows the last-updated time of both sources in Pacific Time.
-- **Ride thumbnails** on each row and detail card, cached in memory and on disk (can be turned off in Settings).
+- **Ride thumbnails** on each row and detail card, with a persistent in-memory + on-disk cache so scrolling and relaunches stay instant. Settings shows cache size and can clear it; thumbnails can also be turned off.
 - **Instant search** by ride or land, and **favorites** pinned to the top.
 - **Park hours** for both parks.
 - **Single Rider** and **Lightning Lane** details when ThemeParks.wiki provides them.
@@ -45,7 +45,14 @@
 - **Native iPhone Duo layout** — full-bleed in all orientations. The unfolded inner screen uses a full-width header and a 2-column ride board; tapping a ride opens a detail sheet.
 - **Offline snapshot** bundled for previews and launches without a network connection.
 
-## 🆕 What's new in v1.0.1
+## 🆕 What's new in v1.0.2
+
+- Persistent ride thumbnail cache: decoded images stay in memory (`NSCache`) and on disk under `Caches/RideThumbnails/`, keyed by a SHA-256 of the ride match key.
+- Resolved Wikipedia image URLs, including a 7-day negative cache for rides with no photo, persist as JSON so launches skip repeat lookups.
+- Thumbnail downloads are capped at 4 in-flight requests, send `CastleWaits/1.0.2 (https://github.com/taney/CastleWaits)`, and are resized to about 320 px before they are stored.
+- Settings shows the image-cache count and disk size, with **Clear Image Cache** to fetch fresh thumbnails.
+
+## What's new in v1.0.1
 
 - Full-width iPhone Duo inner-screen layout with a compact header and 2-column ride board.
 - Reliable tap-to-open ride details in a sheet, including Lightning Lane, height, and dual-source timestamps.
@@ -72,7 +79,7 @@ CastleWaits reads public JSON feeds directly from the device:
 
 Rides are matched by park and normalized name. The fresher standby wait and open/down status wins; ThemeParks.wiki supplies refurbishment, Single Rider, and Lightning Lane details when available. ETag / `If-None-Match` caching keeps refreshes light, and auto-refresh runs every 5 minutes while the app is open.
 
-Ride thumbnails come from a curated Wikipedia / Wikimedia Commons map, loaded through `https://en.wikipedia.org/api/rest_v1/page/summary/<Article_Title>`.
+Ride thumbnails come from a curated Wikipedia / Wikimedia Commons map, loaded through `https://en.wikipedia.org/api/rest_v1/page/summary/<Article_Title>`. Cached thumbnails stay on disk for 30 days so the list remains usable on spotty park Wi-Fi or offline.
 
 ---
 
@@ -122,6 +129,9 @@ GitHub Actions ([`.github/workflows/ios.yml`](.github/workflows/ios.yml)) select
 ---
 
 ## 📝 Changelog
+
+### v1.0.2
+- Added a two-tier ride thumbnail cache (memory + disk), polite Wikimedia fetching, and Settings cache management.
 
 ### v1.0.1 (build 4)
 - Replaced the cramped Duo split view with a full-width adaptive ride board, fixed ride selection, unstuck section headers, and dynamic version/build display.

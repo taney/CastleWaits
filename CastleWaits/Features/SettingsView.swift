@@ -7,6 +7,8 @@ struct SettingsView: View {
     @AppStorage(AppThemeID.storageKey) private var themeRaw: String = AppThemeID.default.rawValue
     @AppStorage(SettingsKeys.showThumbnails) private var showThumbnails = true
     @AppStorage(SettingsKeys.autoRefresh) private var autoRefresh = true
+    @State private var cacheStats = RideThumbnailCacheStats.empty
+    @State private var isClearingCache = false
 
     var body: some View {
         NavigationStack {
@@ -18,6 +20,13 @@ struct SettingsView: View {
                         }
                     }
                     Toggle("Show Ride Thumbnails", isOn: $showThumbnails)
+                }
+                Section("Image Cache") {
+                    labeled("Cached thumbnails", cacheStats.summary)
+                    Button("Clear Image Cache", role: .destructive) {
+                        Task { await clearImageCache() }
+                    }
+                    .disabled(isClearingCache || cacheStats.imageCount == 0)
                 }
                 Section("Refresh") {
                     Toggle("Auto-refresh every 5 minutes", isOn: $autoRefresh)
@@ -54,6 +63,9 @@ struct SettingsView: View {
         .onChange(of: autoRefresh) { _, newValue in
             model.autoRefreshEnabled = newValue
         }
+        .task {
+            cacheStats = await ThumbnailCache.stats()
+        }
     }
 
     private func labeled(_ title: String, _ value: String) -> some View {
@@ -62,5 +74,12 @@ struct SettingsView: View {
             Spacer()
             Text(value).foregroundStyle(.secondary)
         }
+    }
+
+    private func clearImageCache() async {
+        isClearingCache = true
+        await ThumbnailCache.clear()
+        cacheStats = await ThumbnailCache.stats()
+        isClearingCache = false
     }
 }

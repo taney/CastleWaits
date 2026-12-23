@@ -47,8 +47,8 @@ final class LayoutSelectionVersionTests: XCTestCase {
         XCTAssertEqual(AppVersion.display(shortVersion: "1.0.1", build: "3"), "v1.0.1 (3)")
         XCTAssertEqual(AppVersion.display(shortVersion: "1.0.1", build: "12"), "v1.0.1 (12)")
         XCTAssertEqual(AppVersion.display(shortVersion: " 1.0.1 ", build: " 4 "), "v1.0.1 (4)")
-        XCTAssertEqual(AppVersion.display(shortVersion: nil, build: nil), "v1.0.1 (1)")
-        XCTAssertEqual(AppVersion.display(shortVersion: "", build: ""), "v1.0.1 (1)")
+        XCTAssertEqual(AppVersion.display(shortVersion: nil, build: nil), "v1.0.2 (1)")
+        XCTAssertEqual(AppVersion.display(shortVersion: "", build: ""), "v1.0.2 (1)")
         XCTAssertFalse(AppVersion.display(shortVersion: "1.0.1", build: "3").contains("v1.0 ("))
     }
 }
