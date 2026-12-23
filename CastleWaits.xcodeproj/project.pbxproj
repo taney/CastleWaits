@@ -1,0 +1,525 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1DC42244EB03FA9EA78EAA2C /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68B9C1408861BCF85D89EE35 /* AppModel.swift */; };
+		5EB3F87A6699BF719BC61FEA /* CastleWaitsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F5B9381906799F289499B1B /* CastleWaitsApp.swift */; };
+		B9F8E00BBC4069D67186C0C0 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9889DF55CB68CB26BDD5868 /* APIClient.swift */; };
+		95BFD5A613360903DC0A7B91 /* QueueTimesModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4409D3C552C10647DDCD205C /* QueueTimesModels.swift */; };
+		79D5CA5559C99B5D17D8BEDE /* ThemeParksModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8196E5582622596618BF6058 /* ThemeParksModels.swift */; };
+		6C52F56D8CE19BB1418E6716 /* HeightCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B2E94D23C09D62450267BE6 /* HeightCatalog.swift */; };
+		BB307B73A63315AEC02DF2A7 /* ImageCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 040458EFB44B7698723D23E7 /* ImageCatalog.swift */; };
+		7DD308E9EDD4648ED1E3D806 /* LandCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F49CD036606259ADEFBEDF1 /* LandCatalog.swift */; };
+		452B438972976E18B6FEB6FD /* DualSourceMerger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 773B975E6FB2D4EE0BF5DE70 /* DualSourceMerger.swift */; };
+		07F94C09A18902F1D1C0EFBC /* ISO8601.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13C2E9410E861FDD0F1C9A0F /* ISO8601.swift */; };
+		EAA8EC6FA2FE5BC4860C1441 /* NameNormalizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3DF80BD741018E4B5A6FB0C /* NameNormalizer.swift */; };
+		05FE7E2AAA2DB701194213CB /* RideQuery.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEFEFBDD0CA9567448D22FB7 /* RideQuery.swift */; };
+		DA0F3481B2DC0FB0F9251985 /* SnapshotLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54BBDB30F8C2F07C897E4EF6 /* SnapshotLoader.swift */; };
+		FB2E0191E12A75500EBC84A0 /* ThemeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4917DBC42B33B0D8E4D7AD7F /* ThemeStore.swift */; };
+		997419FA4B6DC44E832B781E /* ParkModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3BE563FB3B261EF6DCD420C /* ParkModels.swift */; };
+		7BCAEB9A085F3C173F653EF1 /* FilterSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A82863173EBBE5A4125B4C8 /* FilterSheet.swift */; };
+		0FC1F691AED28E47107F500A /* RideDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68BB35A51CD33ED7B9032191 /* RideDetailView.swift */; };
+		BEAEBC8695F7437B8831E6F5 /* RideListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BC8675A30101D2F102D5DAD /* RideListView.swift */; };
+		4BC3D7B87B3E2DB2B122DEF4 /* RideRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CC82CACDB714FEE6F707223 /* RideRowView.swift */; };
+		F33370BDAEC16921CA63212C /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD44FF09A0271C5A385DF184 /* RootView.swift */; };
+		3710EE5F92BA3B86ABFC0B04 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 272787B8940660702B9E70D8 /* SettingsView.swift */; };
+		B9E31C88AC2A86D6AEC9DAEC /* ThumbnailCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF1423F6D8BAAD81DD20269E /* ThumbnailCache.swift */; };
+		7601F552CE0A23E1B9426656 /* CastleTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 096A75468E5FC882495F89A5 /* CastleTheme.swift */; };
+		65CE44FDBAAD6CA857579F57 /* queuetimes-dca.json in Resources */ = {isa = PBXBuildFile; fileRef = DD384880C4C0D29243EC0BE7 /* queuetimes-dca.json */; };
+		809A0336A3181E3135A83F5E /* queuetimes-dl.json in Resources */ = {isa = PBXBuildFile; fileRef = 1B7DFD7285E7F03E850FA9F6 /* queuetimes-dl.json */; };
+		4EB14A3141840D2ABF6DC738 /* themeparks-dca-live.json in Resources */ = {isa = PBXBuildFile; fileRef = 5CDCDC96E115279CE77E927F /* themeparks-dca-live.json */; };
+		DF9D5FC427EA70DB1ACA36D3 /* themeparks-dca-schedule.json in Resources */ = {isa = PBXBuildFile; fileRef = 84C230E61FCE42201BEA4C3D /* themeparks-dca-schedule.json */; };
+		7D8F798C84E9B2DEDC9C0972 /* themeparks-destinations.json in Resources */ = {isa = PBXBuildFile; fileRef = 88A9C1A81BAA5DDFA6639B48 /* themeparks-destinations.json */; };
+		4248D6BCC63DA39EEE321598 /* themeparks-dl-live.json in Resources */ = {isa = PBXBuildFile; fileRef = 86C303389EF6941153F3021A /* themeparks-dl-live.json */; };
+		EEC632FE5691B1AED01B6052 /* themeparks-dl-schedule.json in Resources */ = {isa = PBXBuildFile; fileRef = 5CE4F8C3BBB9BCCA7BED0BB6 /* themeparks-dl-schedule.json */; };
+		B51AA68C5D650EA4C16B7126 /* themeparks-resort-live.json in Resources */ = {isa = PBXBuildFile; fileRef = F2748958B66C799F17F9D6B3 /* themeparks-resort-live.json */; };
+		D104D11189389958E0E9F8CD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B9362427B1F9912B138A4AAC /* Assets.xcassets */; };
+		8E83DAB5CDBAF391F6E80EBC /* DualSourceMergeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B026EFC7D63FE8D340BABBD /* DualSourceMergeTests.swift */; };
+		C580DA70093AF905BE0A4AC4 /* HeightAndQueryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C12256F8B50F33D1AC98A17C /* HeightAndQueryTests.swift */; };
+		10C3987C189BBAAF78132A9E /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = F76220BB982D4DE987A902DB /* TestSupport.swift */; };
+		F7288BB2D8057B45A67834D5 /* ThemeParksDecodingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA72F8C76AB303777888E3FD /* ThemeParksDecodingTests.swift */; };
+		5281732017BB4CCE39E725D3 /* queuetimes-dca.json in Resources */ = {isa = PBXBuildFile; fileRef = 2F3BE37A26784BE9B3BAC98D /* queuetimes-dca.json */; };
+		EA25FDE708AFEB2712411DF4 /* queuetimes-dl.json in Resources */ = {isa = PBXBuildFile; fileRef = D50654E831829414660C0723 /* queuetimes-dl.json */; };
+		11009C16CFE7A43A29CBAE4E /* themeparks-dca-live.json in Resources */ = {isa = PBXBuildFile; fileRef = F6778F0C2D6271F7BCE4E875 /* themeparks-dca-live.json */; };
+		9792A912FA72EC7F58E12216 /* themeparks-dca-schedule.json in Resources */ = {isa = PBXBuildFile; fileRef = A91540C7F52025D8083C279F /* themeparks-dca-schedule.json */; };
+		2A0EE7316344413F6689C7EF /* themeparks-destinations.json in Resources */ = {isa = PBXBuildFile; fileRef = 7A9B2855BDD8C110735F1E2F /* themeparks-destinations.json */; };
+		931132333BAB3EAA73BBF5FB /* themeparks-dl-live.json in Resources */ = {isa = PBXBuildFile; fileRef = 1121EE26C67F007510A84610 /* themeparks-dl-live.json */; };
+		1B8A1864B1B05E7DFA258EEA /* themeparks-dl-schedule.json in Resources */ = {isa = PBXBuildFile; fileRef = 27EF11C7EE55F68C744C21A8 /* themeparks-dl-schedule.json */; };
+		5289FCDCDC2BEE84F5155258 /* themeparks-resort-live.json in Resources */ = {isa = PBXBuildFile; fileRef = C2E3AF4F6C598587305773AB /* themeparks-resort-live.json */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		53F511E3872C09ACE96AEB40 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F01C2E624E08A72BC055B46F;
+			remoteInfo = CastleWaits;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		996AD237BC284D463E664FFE /* CastleWaits.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CastleWaits.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BD5FEB36355BB38F98691943 /* CastleWaitsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CastleWaitsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B9362427B1F9912B138A4AAC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D2C87753B1D5AFD312EBDC91 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		68B9C1408861BCF85D89EE35 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppModel.swift"; path = "CastleWaits/App/AppModel.swift"; sourceTree = SOURCE_ROOT; };
+		0F5B9381906799F289499B1B /* CastleWaitsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CastleWaitsApp.swift"; path = "CastleWaits/App/CastleWaitsApp.swift"; sourceTree = SOURCE_ROOT; };
+		C9889DF55CB68CB26BDD5868 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "APIClient.swift"; path = "CastleWaits/Core/API/APIClient.swift"; sourceTree = SOURCE_ROOT; };
+		4409D3C552C10647DDCD205C /* QueueTimesModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "QueueTimesModels.swift"; path = "CastleWaits/Core/API/QueueTimesModels.swift"; sourceTree = SOURCE_ROOT; };
+		8196E5582622596618BF6058 /* ThemeParksModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ThemeParksModels.swift"; path = "CastleWaits/Core/API/ThemeParksModels.swift"; sourceTree = SOURCE_ROOT; };
+		1B2E94D23C09D62450267BE6 /* HeightCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "HeightCatalog.swift"; path = "CastleWaits/Core/Catalog/HeightCatalog.swift"; sourceTree = SOURCE_ROOT; };
+		040458EFB44B7698723D23E7 /* ImageCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ImageCatalog.swift"; path = "CastleWaits/Core/Catalog/ImageCatalog.swift"; sourceTree = SOURCE_ROOT; };
+		4F49CD036606259ADEFBEDF1 /* LandCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LandCatalog.swift"; path = "CastleWaits/Core/Catalog/LandCatalog.swift"; sourceTree = SOURCE_ROOT; };
+		773B975E6FB2D4EE0BF5DE70 /* DualSourceMerger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DualSourceMerger.swift"; path = "CastleWaits/Core/Logic/DualSourceMerger.swift"; sourceTree = SOURCE_ROOT; };
+		13C2E9410E861FDD0F1C9A0F /* ISO8601.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ISO8601.swift"; path = "CastleWaits/Core/Logic/ISO8601.swift"; sourceTree = SOURCE_ROOT; };
+		D3DF80BD741018E4B5A6FB0C /* NameNormalizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NameNormalizer.swift"; path = "CastleWaits/Core/Logic/NameNormalizer.swift"; sourceTree = SOURCE_ROOT; };
+		DEFEFBDD0CA9567448D22FB7 /* RideQuery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RideQuery.swift"; path = "CastleWaits/Core/Logic/RideQuery.swift"; sourceTree = SOURCE_ROOT; };
+		54BBDB30F8C2F07C897E4EF6 /* SnapshotLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SnapshotLoader.swift"; path = "CastleWaits/Core/Logic/SnapshotLoader.swift"; sourceTree = SOURCE_ROOT; };
+		4917DBC42B33B0D8E4D7AD7F /* ThemeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ThemeStore.swift"; path = "CastleWaits/Core/Logic/ThemeStore.swift"; sourceTree = SOURCE_ROOT; };
+		A3BE563FB3B261EF6DCD420C /* ParkModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ParkModels.swift"; path = "CastleWaits/Core/Models/ParkModels.swift"; sourceTree = SOURCE_ROOT; };
+		5A82863173EBBE5A4125B4C8 /* FilterSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FilterSheet.swift"; path = "CastleWaits/Features/FilterSheet.swift"; sourceTree = SOURCE_ROOT; };
+		68BB35A51CD33ED7B9032191 /* RideDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RideDetailView.swift"; path = "CastleWaits/Features/RideDetailView.swift"; sourceTree = SOURCE_ROOT; };
+		5BC8675A30101D2F102D5DAD /* RideListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RideListView.swift"; path = "CastleWaits/Features/RideListView.swift"; sourceTree = SOURCE_ROOT; };
+		3CC82CACDB714FEE6F707223 /* RideRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RideRowView.swift"; path = "CastleWaits/Features/RideRowView.swift"; sourceTree = SOURCE_ROOT; };
+		CD44FF09A0271C5A385DF184 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RootView.swift"; path = "CastleWaits/Features/RootView.swift"; sourceTree = SOURCE_ROOT; };
+		272787B8940660702B9E70D8 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SettingsView.swift"; path = "CastleWaits/Features/SettingsView.swift"; sourceTree = SOURCE_ROOT; };
+		FF1423F6D8BAAD81DD20269E /* ThumbnailCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ThumbnailCache.swift"; path = "CastleWaits/Features/ThumbnailCache.swift"; sourceTree = SOURCE_ROOT; };
+		096A75468E5FC882495F89A5 /* CastleTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CastleTheme.swift"; path = "CastleWaits/Theme/CastleTheme.swift"; sourceTree = SOURCE_ROOT; };
+		DD384880C4C0D29243EC0BE7 /* queuetimes-dca.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "queuetimes-dca.json"; path = "CastleWaits/Resources/queuetimes-dca.json"; sourceTree = SOURCE_ROOT; };
+		1B7DFD7285E7F03E850FA9F6 /* queuetimes-dl.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "queuetimes-dl.json"; path = "CastleWaits/Resources/queuetimes-dl.json"; sourceTree = SOURCE_ROOT; };
+		5CDCDC96E115279CE77E927F /* themeparks-dca-live.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "themeparks-dca-live.json"; path = "CastleWaits/Resources/themeparks-dca-live.json"; sourceTree = SOURCE_ROOT; };
+		84C230E61FCE42201BEA4C3D /* themeparks-dca-schedule.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "themeparks-dca-schedule.json"; path = "CastleWaits/Resources/themeparks-dca-schedule.json"; sourceTree = SOURCE_ROOT; };
+		88A9C1A81BAA5DDFA6639B48 /* themeparks-destinations.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "themeparks-destinations.json"; path = "CastleWaits/Resources/themeparks-destinations.json"; sourceTree = SOURCE_ROOT; };
+		86C303389EF6941153F3021A /* themeparks-dl-live.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "themeparks-dl-live.json"; path = "CastleWaits/Resources/themeparks-dl-live.json"; sourceTree = SOURCE_ROOT; };
+		5CE4F8C3BBB9BCCA7BED0BB6 /* themeparks-dl-schedule.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "themeparks-dl-schedule.json"; path = "CastleWaits/Resources/themeparks-dl-schedule.json"; sourceTree = SOURCE_ROOT; };
+		F2748958B66C799F17F9D6B3 /* themeparks-resort-live.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "themeparks-resort-live.json"; path = "CastleWaits/Resources/themeparks-resort-live.json"; sourceTree = SOURCE_ROOT; };
+		6B026EFC7D63FE8D340BABBD /* DualSourceMergeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DualSourceMergeTests.swift"; path = "CastleWaitsTests/DualSourceMergeTests.swift"; sourceTree = SOURCE_ROOT; };
+		C12256F8B50F33D1AC98A17C /* HeightAndQueryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "HeightAndQueryTests.swift"; path = "CastleWaitsTests/HeightAndQueryTests.swift"; sourceTree = SOURCE_ROOT; };
+		F76220BB982D4DE987A902DB /* TestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TestSupport.swift"; path = "CastleWaitsTests/TestSupport.swift"; sourceTree = SOURCE_ROOT; };
+		EA72F8C76AB303777888E3FD /* ThemeParksDecodingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ThemeParksDecodingTests.swift"; path = "CastleWaitsTests/ThemeParksDecodingTests.swift"; sourceTree = SOURCE_ROOT; };
+		2F3BE37A26784BE9B3BAC98D /* queuetimes-dca.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "queuetimes-dca.json"; path = "CastleWaitsTests/Fixtures/queuetimes-dca.json"; sourceTree = SOURCE_ROOT; };
+		D50654E831829414660C0723 /* queuetimes-dl.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "queuetimes-dl.json"; path = "CastleWaitsTests/Fixtures/queuetimes-dl.json"; sourceTree = SOURCE_ROOT; };
+		F6778F0C2D6271F7BCE4E875 /* themeparks-dca-live.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "themeparks-dca-live.json"; path = "CastleWaitsTests/Fixtures/themeparks-dca-live.json"; sourceTree = SOURCE_ROOT; };
+		A91540C7F52025D8083C279F /* themeparks-dca-schedule.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "themeparks-dca-schedule.json"; path = "CastleWaitsTests/Fixtures/themeparks-dca-schedule.json"; sourceTree = SOURCE_ROOT; };
+		7A9B2855BDD8C110735F1E2F /* themeparks-destinations.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "themeparks-destinations.json"; path = "CastleWaitsTests/Fixtures/themeparks-destinations.json"; sourceTree = SOURCE_ROOT; };
+		1121EE26C67F007510A84610 /* themeparks-dl-live.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "themeparks-dl-live.json"; path = "CastleWaitsTests/Fixtures/themeparks-dl-live.json"; sourceTree = SOURCE_ROOT; };
+		27EF11C7EE55F68C744C21A8 /* themeparks-dl-schedule.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "themeparks-dl-schedule.json"; path = "CastleWaitsTests/Fixtures/themeparks-dl-schedule.json"; sourceTree = SOURCE_ROOT; };
+		C2E3AF4F6C598587305773AB /* themeparks-resort-live.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "themeparks-resort-live.json"; path = "CastleWaitsTests/Fixtures/themeparks-resort-live.json"; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0F87A878AEB94E823836E22B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		79A4D45905684BD40D53A6E7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		71DC27D9F8E3B109C877BFC4 = {
+			isa = PBXGroup;
+			children = (
+				42006AB264CF2AB66A8087C0 /* CastleWaits */,
+				D6C849779C92E025F6502698 /* CastleWaitsTests */,
+				113236722DEE1DC96F378B9D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		113236722DEE1DC96F378B9D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				996AD237BC284D463E664FFE /* CastleWaits.app */,
+				BD5FEB36355BB38F98691943 /* CastleWaitsTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		42006AB264CF2AB66A8087C0 /* CastleWaits */ = {
+			isa = PBXGroup;
+			children = (
+				68B9C1408861BCF85D89EE35 /* AppModel.swift */,
+				0F5B9381906799F289499B1B /* CastleWaitsApp.swift */,
+				C9889DF55CB68CB26BDD5868 /* APIClient.swift */,
+				4409D3C552C10647DDCD205C /* QueueTimesModels.swift */,
+				8196E5582622596618BF6058 /* ThemeParksModels.swift */,
+				1B2E94D23C09D62450267BE6 /* HeightCatalog.swift */,
+				040458EFB44B7698723D23E7 /* ImageCatalog.swift */,
+				4F49CD036606259ADEFBEDF1 /* LandCatalog.swift */,
+				773B975E6FB2D4EE0BF5DE70 /* DualSourceMerger.swift */,
+				13C2E9410E861FDD0F1C9A0F /* ISO8601.swift */,
+				D3DF80BD741018E4B5A6FB0C /* NameNormalizer.swift */,
+				DEFEFBDD0CA9567448D22FB7 /* RideQuery.swift */,
+				54BBDB30F8C2F07C897E4EF6 /* SnapshotLoader.swift */,
+				4917DBC42B33B0D8E4D7AD7F /* ThemeStore.swift */,
+				A3BE563FB3B261EF6DCD420C /* ParkModels.swift */,
+				5A82863173EBBE5A4125B4C8 /* FilterSheet.swift */,
+				68BB35A51CD33ED7B9032191 /* RideDetailView.swift */,
+				5BC8675A30101D2F102D5DAD /* RideListView.swift */,
+				3CC82CACDB714FEE6F707223 /* RideRowView.swift */,
+				CD44FF09A0271C5A385DF184 /* RootView.swift */,
+				272787B8940660702B9E70D8 /* SettingsView.swift */,
+				FF1423F6D8BAAD81DD20269E /* ThumbnailCache.swift */,
+				096A75468E5FC882495F89A5 /* CastleTheme.swift */,
+				DD384880C4C0D29243EC0BE7 /* queuetimes-dca.json */,
+				1B7DFD7285E7F03E850FA9F6 /* queuetimes-dl.json */,
+				5CDCDC96E115279CE77E927F /* themeparks-dca-live.json */,
+				84C230E61FCE42201BEA4C3D /* themeparks-dca-schedule.json */,
+				88A9C1A81BAA5DDFA6639B48 /* themeparks-destinations.json */,
+				86C303389EF6941153F3021A /* themeparks-dl-live.json */,
+				5CE4F8C3BBB9BCCA7BED0BB6 /* themeparks-dl-schedule.json */,
+				F2748958B66C799F17F9D6B3 /* themeparks-resort-live.json */,
+				B9362427B1F9912B138A4AAC /* Assets.xcassets */,
+				D2C87753B1D5AFD312EBDC91 /* Info.plist */,
+			);
+			path = CastleWaits;
+			sourceTree = "<group>";
+		};
+		D6C849779C92E025F6502698 /* CastleWaitsTests */ = {
+			isa = PBXGroup;
+			children = (
+				6B026EFC7D63FE8D340BABBD /* DualSourceMergeTests.swift */,
+				C12256F8B50F33D1AC98A17C /* HeightAndQueryTests.swift */,
+				F76220BB982D4DE987A902DB /* TestSupport.swift */,
+				EA72F8C76AB303777888E3FD /* ThemeParksDecodingTests.swift */,
+				2F3BE37A26784BE9B3BAC98D /* queuetimes-dca.json */,
+				D50654E831829414660C0723 /* queuetimes-dl.json */,
+				F6778F0C2D6271F7BCE4E875 /* themeparks-dca-live.json */,
+				A91540C7F52025D8083C279F /* themeparks-dca-schedule.json */,
+				7A9B2855BDD8C110735F1E2F /* themeparks-destinations.json */,
+				1121EE26C67F007510A84610 /* themeparks-dl-live.json */,
+				27EF11C7EE55F68C744C21A8 /* themeparks-dl-schedule.json */,
+				C2E3AF4F6C598587305773AB /* themeparks-resort-live.json */,
+			);
+			path = CastleWaitsTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F01C2E624E08A72BC055B46F /* CastleWaits */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F2EF0BFE4C820F767E4303FC /* Build configuration list for PBXNativeTarget "CastleWaits" */;
+			buildPhases = (
+				6B366E3A6159DC0A46CE6169 /* Sources */,
+				0F87A878AEB94E823836E22B /* Frameworks */,
+				34E903FB6EA77173817200D0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CastleWaits;
+			productName = CastleWaits;
+			productReference = 996AD237BC284D463E664FFE /* CastleWaits.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C706FA839F4C1F2316B35783 /* CastleWaitsTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 737D10EBE73C7027F91DA727 /* Build configuration list for PBXNativeTarget "CastleWaitsTests" */;
+			buildPhases = (
+				0D9FED2C54C8F345B7A1EB3B /* Sources */,
+				79A4D45905684BD40D53A6E7 /* Frameworks */,
+				05CC13D278B010ECCEBEECED /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C6F54CD3B3536366FC24E0ED /* PBXTargetDependency */,
+			);
+			name = CastleWaitsTests;
+			productName = CastleWaitsTests;
+			productReference = BD5FEB36355BB38F98691943 /* CastleWaitsTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2710;
+				LastUpgradeCheck = 2710;
+				TargetAttributes = {
+					F01C2E624E08A72BC055B46F = {
+						CreatedOnToolsVersion = 27.1;
+					};
+					C706FA839F4C1F2316B35783 = {
+						CreatedOnToolsVersion = 27.1;
+						TestTargetID = F01C2E624E08A72BC055B46F;
+					};
+				};
+			};
+			buildConfigurationList = 32D42B6A09FA42C6EFFC8E0F /* Build configuration list for PBXProject "CastleWaits" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 71DC27D9F8E3B109C877BFC4;
+			productRefGroup = 113236722DEE1DC96F378B9D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F01C2E624E08A72BC055B46F /* CastleWaits */,
+				C706FA839F4C1F2316B35783 /* CastleWaitsTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		34E903FB6EA77173817200D0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				65CE44FDBAAD6CA857579F57 /* Resources */,
+				809A0336A3181E3135A83F5E /* Resources */,
+				4EB14A3141840D2ABF6DC738 /* Resources */,
+				DF9D5FC427EA70DB1ACA36D3 /* Resources */,
+				7D8F798C84E9B2DEDC9C0972 /* Resources */,
+				4248D6BCC63DA39EEE321598 /* Resources */,
+				EEC632FE5691B1AED01B6052 /* Resources */,
+				B51AA68C5D650EA4C16B7126 /* Resources */,
+				D104D11189389958E0E9F8CD /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		05CC13D278B010ECCEBEECED /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5281732017BB4CCE39E725D3 /* Resources */,
+				EA25FDE708AFEB2712411DF4 /* Resources */,
+				11009C16CFE7A43A29CBAE4E /* Resources */,
+				9792A912FA72EC7F58E12216 /* Resources */,
+				2A0EE7316344413F6689C7EF /* Resources */,
+				931132333BAB3EAA73BBF5FB /* Resources */,
+				1B8A1864B1B05E7DFA258EEA /* Resources */,
+				5289FCDCDC2BEE84F5155258 /* Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6B366E3A6159DC0A46CE6169 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1DC42244EB03FA9EA78EAA2C /* Sources */,
+				5EB3F87A6699BF719BC61FEA /* Sources */,
+				B9F8E00BBC4069D67186C0C0 /* Sources */,
+				95BFD5A613360903DC0A7B91 /* Sources */,
+				79D5CA5559C99B5D17D8BEDE /* Sources */,
+				6C52F56D8CE19BB1418E6716 /* Sources */,
+				BB307B73A63315AEC02DF2A7 /* Sources */,
+				7DD308E9EDD4648ED1E3D806 /* Sources */,
+				452B438972976E18B6FEB6FD /* Sources */,
+				07F94C09A18902F1D1C0EFBC /* Sources */,
+				EAA8EC6FA2FE5BC4860C1441 /* Sources */,
+				05FE7E2AAA2DB701194213CB /* Sources */,
+				DA0F3481B2DC0FB0F9251985 /* Sources */,
+				FB2E0191E12A75500EBC84A0 /* Sources */,
+				997419FA4B6DC44E832B781E /* Sources */,
+				7BCAEB9A085F3C173F653EF1 /* Sources */,
+				0FC1F691AED28E47107F500A /* Sources */,
+				BEAEBC8695F7437B8831E6F5 /* Sources */,
+				4BC3D7B87B3E2DB2B122DEF4 /* Sources */,
+				F33370BDAEC16921CA63212C /* Sources */,
+				3710EE5F92BA3B86ABFC0B04 /* Sources */,
+				B9E31C88AC2A86D6AEC9DAEC /* Sources */,
+				7601F552CE0A23E1B9426656 /* Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0D9FED2C54C8F345B7A1EB3B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8E83DAB5CDBAF391F6E80EBC /* Sources */,
+				C580DA70093AF905BE0A4AC4 /* Sources */,
+				10C3987C189BBAAF78132A9E /* Sources */,
+				F7288BB2D8057B45A67834D5 /* Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C6F54CD3B3536366FC24E0ED /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F01C2E624E08A72BC055B46F /* CastleWaits */;
+			targetProxy = 53F511E3872C09ACE96AEB40 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		39449EDF7B151AF1BDA56BF2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+
+				ENABLE_TESTABILITY = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		453FF012BC101FA2B9706FEF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		F28A85BE60487DC1BDCF015E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CastleWaits/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = co.taney.castlewaits;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A86756326B10413DEF26E20B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CastleWaits/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = co.taney.castlewaits;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A6DC6CAC4D2233A7629A1FCC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = co.taney.castlewaits.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CastleWaits.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CastleWaits";
+			};
+			name = Debug;
+		};
+		62B2CC67EBFCE271C9916763 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = co.taney.castlewaits.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CastleWaits.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CastleWaits";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		32D42B6A09FA42C6EFFC8E0F /* Build configuration list for PBXProject "CastleWaits" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				39449EDF7B151AF1BDA56BF2 /* Debug */,
+				453FF012BC101FA2B9706FEF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F2EF0BFE4C820F767E4303FC /* Build configuration list for PBXNativeTarget "CastleWaits" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F28A85BE60487DC1BDCF015E /* Debug */,
+				A86756326B10413DEF26E20B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		737D10EBE73C7027F91DA727 /* Build configuration list for PBXNativeTarget "CastleWaitsTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A6DC6CAC4D2233A7629A1FCC /* Debug */,
+				62B2CC67EBFCE271C9916763 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}

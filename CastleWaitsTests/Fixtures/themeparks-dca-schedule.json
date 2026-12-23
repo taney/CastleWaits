@@ -1,0 +1,298 @@
+{
+  "id": "832fcd51-ea19-4e77-85c7-75d5843b127c",
+  "name": "Disney California Adventure Park",
+  "entityType": "PARK",
+  "timezone": "America/Los_Angeles",
+  "schedule": [
+    {
+      "date": "2026-12-22",
+      "type": "OPERATING",
+      "purchases": [
+        {
+          "id": "lightninglanemultipass_336894",
+          "name": "Lightning Lane Multi Pass",
+          "type": "PACKAGE",
+          "price": {
+            "amount": 4100,
+            "currency": "USD",
+            "formatted": "$41.00"
+          },
+          "available": true
+        }
+      ],
+      "closingTime": "2026-12-22T22:00:00-08:00",
+      "openingTime": "2026-12-22T08:00:00-08:00"
+    },
+    {
+      "date": "2026-12-23",
+      "type": "OPERATING",
+      "purchases": [
+        {
+          "id": "premierpass_dlr",
+          "name": "Lightning Lane Premier Pass",
+          "type": "PACKAGE",
+          "price": {
+            "amount": 46400,
+            "currency": "USD",
+            "formatted": "$464.00"
+          },
+          "available": true
+        }
+      ],
+      "closingTime": "2026-12-23T22:00:00-08:00",
+      "openingTime": "2026-12-23T08:00:00-08:00"
+    },
+    {
+      "date": "2026-12-24",
+      "type": "OPERATING",
+      "purchases": [
+        {
+          "id": "premierpass_dlr",
+          "name": "Lightning Lane Premier Pass",
+          "type": "PACKAGE",
+          "price": {
+            "amount": 46400,
+            "currency": "USD",
+            "formatted": "$464.00"
+          },
+          "available": true
+        }
+      ],
+      "closingTime": "2026-12-24T23:00:00-08:00",
+      "openingTime": "2026-12-24T08:00:00-08:00"
+    },
+    {
+      "date": "2026-12-25",
+      "type": "OPERATING",
+      "purchases": [
+        {
+          "id": "premierpass_dlr",
+          "name": "Lightning Lane Premier Pass",
+          "type": "PACKAGE",
+          "price": {
+            "amount": 46400,
+            "currency": "USD",
+            "formatted": "$464.00"
+          },
+          "available": true
+        }
+      ],
+      "closingTime": "2026-12-25T23:00:00-08:00",
+      "openingTime": "2026-12-25T08:00:00-08:00"
+    },
+    {
+      "date": "2026-12-26",
+      "type": "OPERATING",
+      "purchases": [
+        {
+          "id": "premierpass_dlr",
+          "name": "Lightning Lane Premier Pass",
+          "type": "PACKAGE",
+          "price": {
+            "amount": 46400,
+            "currency": "USD",
+            "formatted": "$464.00"
+          },
+          "available": true
+        }
+      ],
+      "closingTime": "2026-12-26T23:00:00-08:00",
+      "openingTime": "2026-12-26T08:00:00-08:00"
+    },
+    {
+      "date": "2026-12-27",
+      "type": "OPERATING",
+      "purchases": [
+        {
+          "id": "premierpass_dlr",
+          "name": "Lightning Lane Premier Pass",
+          "type": "PACKAGE",
+          "price": {
+            "amount": 46400,
+            "currency": "USD",
+            "formatted": "$464.00"
+          },
+          "available": true
+        }
+      ],
+      "closingTime": "2026-12-27T23:00:00-08:00",
+      "openingTime": "2026-12-27T08:00:00-08:00"
+    },
+    {
+      "date": "2026-12-28",
+      "type": "OPERATING",
+      "purchases": [
+        {
+          "id": "premierpass_dlr",
+          "name": "Lightning Lane Premier Pass",
+          "type": "PACKAGE",
+          "price": {
+            "amount": 46400,
+            "currency": "USD",
+            "formatted": "$464.00"
+          },
+          "available": true
+        }
+      ],
+      "closingTime": "2026-12-28T23:00:00-08:00",
+      "openingTime": "2026-12-28T08:00:00-08:00"
+    },
+    {
+      "date": "2026-12-29",
+      "type": "OPERATING",
+      "purchases": [
+        {
+          "id": "premierpass_dlr",
+          "name": "Lightning Lane Premier Pass",
+          "type": "PACKAGE",
+          "price": {
+            "amount": 46400,
+            "currency": "USD",
+            "formatted": "$464.00"
+          },
+          "available": true
+        }
+      ],
+      "closingTime": "2026-12-29T23:00:00-08:00",
+      "openingTime": "2026-12-29T08:00:00-08:00"
+    },
+    {
+      "date": "2026-12-30",
+      "type": "OPERATING",
+      "closingTime": "2026-12-30T23:00:00-08:00",
+      "openingTime": "2026-12-30T08:00:00-08:00"
+    },
+    {
+      "date": "2026-12-31",
+      "type": "OPERATING",
+      "closingTime": "2027-01-01T01:00:00-08:00",
+      "openingTime": "2026-12-31T08:00:00-08:00"
+    },
+    {
+      "date": "2027-01-01",
+      "type": "OPERATING",
+      "closingTime": "2027-01-01T23:00:00-08:00",
+      "openingTime": "2027-01-01T08:00:00-08:00"
+    },
+    {
+      "date": "2027-01-02",
+      "type": "OPERATING",
+      "closingTime": "2027-01-02T22:00:00-08:00",
+      "openingTime": "2027-01-02T08:00:00-08:00"
+    },
+    {
+      "date": "2027-01-03",
+      "type": "OPERATING",
+      "closingTime": "2027-01-03T22:00:00-08:00",
+      "openingTime": "2027-01-03T08:00:00-08:00"
+    },
+    {
+      "date": "2027-01-04",
+      "type": "OPERATING",
+      "closingTime": "2027-01-04T22:00:00-08:00",
+      "openingTime": "2027-01-04T08:00:00-08:00"
+    },
+    {
+      "date": "2027-01-05",
+      "type": "OPERATING",
+      "closingTime": "2027-01-05T21:00:00-08:00",
+      "openingTime": "2027-01-05T08:00:00-08:00"
+    },
+    {
+      "date": "2027-01-06",
+      "type": "OPERATING",
+      "closingTime": "2027-01-06T21:00:00-08:00",
+      "openingTime": "2027-01-06T08:00:00-08:00"
+    },
+    {
+      "date": "2027-01-07",
+      "type": "OPERATING",
+      "closingTime": "2027-01-07T21:00:00-08:00",
+      "openingTime": "2027-01-07T08:00:00-08:00"
+    },
+    {
+      "date": "2027-01-08",
+      "type": "OPERATING",
+      "closingTime": "2027-01-08T21:00:00-08:00",
+      "openingTime": "2027-01-08T08:00:00-08:00"
+    },
+    {
+      "date": "2027-01-09",
+      "type": "OPERATING",
+      "closingTime": "2027-01-09T21:00:00-08:00",
+      "openingTime": "2027-01-09T08:00:00-08:00"
+    },
+    {
+      "date": "2027-01-10",
+      "type": "OPERATING",
+      "closingTime": "2027-01-10T21:00:00-08:00",
+      "openingTime": "2027-01-10T08:00:00-08:00"
+    },
+    {
+      "date": "2027-01-11",
+      "type": "OPERATING",
+      "closingTime": "2027-01-11T22:00:00-08:00",
+      "openingTime": "2027-01-11T08:00:00-08:00"
+    },
+    {
+      "date": "2027-01-12",
+      "type": "OPERATING",
+      "closingTime": "2027-01-12T21:00:00-08:00",
+      "openingTime": "2027-01-12T08:00:00-08:00"
+    },
+    {
+      "date": "2027-01-13",
+      "type": "OPERATING",
+      "closingTime": "2027-01-13T21:00:00-08:00",
+      "openingTime": "2027-01-13T08:00:00-08:00"
+    },
+    {
+      "date": "2027-01-14",
+      "type": "OPERATING",
+      "closingTime": "2027-01-14T21:00:00-08:00",
+      "openingTime": "2027-01-14T08:00:00-08:00"
+    },
+    {
+      "date": "2027-01-15",
+      "type": "OPERATING",
+      "closingTime": "2027-01-15T21:00:00-08:00",
+      "openingTime": "2027-01-15T08:00:00-08:00"
+    },
+    {
+      "date": "2027-01-16",
+      "type": "OPERATING",
+      "closingTime": "2027-01-16T21:00:00-08:00",
+      "openingTime": "2027-01-16T08:00:00-08:00"
+    },
+    {
+      "date": "2027-01-17",
+      "type": "OPERATING",
+      "closingTime": "2027-01-17T21:00:00-08:00",
+      "openingTime": "2027-01-17T08:00:00-08:00"
+    },
+    {
+      "date": "2027-01-18",
+      "type": "OPERATING",
+      "closingTime": "2027-01-18T21:00:00-08:00",
+      "openingTime": "2027-01-18T08:00:00-08:00"
+    },
+    {
+      "date": "2027-01-19",
+      "type": "OPERATING",
+      "closingTime": "2027-01-19T21:00:00-08:00",
+      "openingTime": "2027-01-19T08:00:00-08:00"
+    },
+    {
+      "date": "2027-01-20",
+      "type": "OPERATING",
+      "closingTime": "2027-01-20T21:00:00-08:00",
+      "openingTime": "2027-01-20T08:00:00-08:00"
+    },
+    {
+      "date": "2027-01-21",
+      "type": "OPERATING",
+      "closingTime": "2027-01-21T21:00:00-08:00",
+      "openingTime": "2027-01-21T08:00:00-08:00"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+import SwiftUI
+
+struct SettingsView: View {
+    @EnvironmentObject private var model: AppModel
+    @Environment(\.castleTheme) private var theme
+    @Environment(\.dismiss) private var dismiss
+    @AppStorage(AppThemeID.storageKey) private var themeRaw: String = AppThemeID.default.rawValue
+    @AppStorage(SettingsKeys.showThumbnails) private var showThumbnails = true
+    @AppStorage(SettingsKeys.autoRefresh) private var autoRefresh = true
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Appearance") {
+                    Picker("Theme", selection: $themeRaw) {
+                        ForEach(AppThemeID.allCases) { themeID in
+                            Text(themeID.displayName).tag(themeID.rawValue)
+                        }
+                    }
+                    Toggle("Show Ride Thumbnails", isOn: $showThumbnails)
+                }
+                Section("Refresh") {
+                    Toggle("Auto-refresh every 5 minutes", isOn: $autoRefresh)
+                    Button("Refresh now") {
+                        Task { await model.refresh(force: true) }
+                    }
+                }
+                Section("About") {
+                    labeled("Version", "v\(versionText) (\(buildText))")
+                    Text("CastleWaits is an unofficial companion for Disneyland Resort wait times. It is not affiliated with The Walt Disney Company.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                    Link("Powered by ThemeParks.wiki", destination: URL(string: "https://www.themeparks.wiki/")!)
+                    Link("Powered by Queue-Times.com", destination: URL(string: "https://queue-times.com/")!)
+                    Text("Powered by ThemeParks.wiki & Queue-Times.com")
+                        .font(.footnote.weight(.semibold))
+                    Text("Ride photos come from Wikipedia and Wikimedia Commons.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .scrollContentBackground(.hidden)
+            .background(theme.background)
+            .navigationTitle("Settings")
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
+                }
+            }
+        }
+        .onChange(of: showThumbnails) { _, newValue in
+            model.showThumbnails = newValue
+        }
+        .onChange(of: autoRefresh) { _, newValue in
+            model.autoRefreshEnabled = newValue
+        }
+    }
+
+    private var versionText: String {
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
+    }
+
+    private var buildText: String {
+        Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
+    }
+
+    private func labeled(_ title: String, _ value: String) -> some View {
+        HStack {
+            Text(title)
+            Spacer()
+            Text(value).foregroundStyle(.secondary)
+        }
+    }
+}
