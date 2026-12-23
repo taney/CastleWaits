@@ -9,7 +9,8 @@ enum RideQuery {
         search: String,
         sort: RideSort,
         grouping: RideGrouping,
-        favorites: Set<String>
+        favorites: Set<String>,
+        walkMinutesByRideID: [String: Int] = [:]
     ) -> [RideSection] {
         let trimmed = search.trimmingCharacters(in: .whitespacesAndNewlines)
         let needle = NameNormalizer.normalize(trimmed)
@@ -32,7 +33,7 @@ enum RideQuery {
 
         let favoritesFirst = filtered.sorted { lhs, rhs in
             if lhs.isFavorite != rhs.isFavorite { return lhs.isFavorite && !rhs.isFavorite }
-            return compare(lhs, rhs, sort: sort)
+            return compare(lhs, rhs, sort: sort, walkMinutesByRideID: walkMinutesByRideID)
         }
 
         switch grouping {
@@ -60,10 +61,17 @@ enum RideQuery {
         }
     }
 
-    static func compare(_ lhs: Ride, _ rhs: Ride, sort: RideSort) -> Bool {
+    static func compare(
+        _ lhs: Ride,
+        _ rhs: Ride,
+        sort: RideSort,
+        walkMinutesByRideID: [String: Int] = [:]
+    ) -> Bool {
         switch sort {
         case .nameAscending:
             return lhs.name.localizedCaseInsensitiveCompare(rhs.name) == .orderedAscending
+        case .walkTimeAscending:
+            return walkCompare(lhs, rhs, walkMinutesByRideID: walkMinutesByRideID)
         case .status:
             if lhs.status.sortRank != rhs.status.sortRank {
                 return lhs.status.sortRank < rhs.status.sortRank
@@ -95,5 +103,24 @@ enum RideQuery {
             return wait
         }
         return 0
+    }
+
+    private static func walkCompare(
+        _ lhs: Ride,
+        _ rhs: Ride,
+        walkMinutesByRideID: [String: Int]
+    ) -> Bool {
+        let left = walkMinutesByRideID[lhs.id]
+        let right = walkMinutesByRideID[rhs.id]
+        switch (left, right) {
+        case let (l?, r?) where l != r:
+            return l < r
+        case (_?, nil):
+            return true
+        case (nil, _?):
+            return false
+        default:
+            return lhs.name.localizedCaseInsensitiveCompare(rhs.name) == .orderedAscending
+        }
     }
 }

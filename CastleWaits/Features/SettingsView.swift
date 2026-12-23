@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var location: ParkLocationController
     @Environment(\.castleTheme) private var theme
     @Environment(\.dismiss) private var dismiss
     @AppStorage(AppThemeID.storageKey) private var themeRaw: String = AppThemeID.default.rawValue
@@ -32,6 +33,26 @@ struct SettingsView: View {
                     Toggle("Auto-refresh every 5 minutes", isOn: $autoRefresh)
                     Button("Refresh now") {
                         Task { await model.refresh(force: true) }
+                    }
+                }
+                Section("Park Location") {
+                    Picker("Simulate Park Location", selection: Binding(
+                        get: { location.simulatedAnchor },
+                        set: { location.setSimulatedAnchor($0) }
+                    )) {
+                        ForEach(SimulatedParkAnchor.allCases) { anchor in
+                            Text(anchor.title).tag(anchor)
+                        }
+                    }
+                    Text("Use a simulated pin to preview walking times and directions when you are away from Disneyland Resort. Live GPS uses precise location while the app is open.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+                Section("Map") {
+                    Picker("Map Style", selection: $model.mapStyle) {
+                        ForEach(ParkMapStyle.allCases) { style in
+                            Text(style.title).tag(style)
+                        }
                     }
                 }
                 Section("About") {

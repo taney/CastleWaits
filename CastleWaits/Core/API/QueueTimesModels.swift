@@ -68,7 +68,9 @@ enum QueueTimesMapper {
             queueTimesWaitMinutes: wait,
             winningSource: .queueTimes,
             wikipediaTitle: image?.wikipediaTitle,
-            fallbackImageURL: image?.fallbackURL
+            fallbackImageURL: image?.fallbackURL,
+            latitude: CoordinateCatalog.record(for: record.name, park: record.park)?.coordinate.latitude,
+            longitude: CoordinateCatalog.record(for: record.name, park: record.park)?.coordinate.longitude
         )
     }
 

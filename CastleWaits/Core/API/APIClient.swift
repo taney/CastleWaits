@@ -48,6 +48,11 @@ actor APIClient {
         return try await getJSON(EntityLiveResponse.self, url: url)
     }
 
+    func fetchThemeParksChildren(entityID: String) async throws -> EntityChildrenResponse {
+        let url = URL(string: "https://api.themeparks.wiki/v1/entity/\(entityID)/children")!
+        return try await getJSON(EntityChildrenResponse.self, url: url)
+    }
+
     func fetchThemeParksSchedule(entityID: String) async throws -> EntityScheduleResponse {
         let url = URL(string: "https://api.themeparks.wiki/v1/entity/\(entityID)/schedule")!
         return try await getJSON(EntityScheduleResponse.self, url: url)
@@ -74,7 +79,7 @@ actor APIClient {
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
         request.setValue("application/json", forHTTPHeaderField: "Accept")
-        request.setValue(userAgent ?? "CastleWaits/1.0.3 (iOS wait times)", forHTTPHeaderField: "User-Agent")
+        request.setValue(userAgent ?? "CastleWaits/1.1.0 (iOS wait times)", forHTTPHeaderField: "User-Agent")
         request.cachePolicy = .reloadIgnoringLocalCacheData
         if memoryCache[url.absoluteString] == nil {
             _ = loadPersisted(url: url)

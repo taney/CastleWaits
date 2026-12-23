@@ -32,6 +32,22 @@ struct LiveEntityDTO: Codable, Sendable {
     var status: String?
     var lastUpdated: String?
     var queue: LiveQueueDTO?
+    var location: ThemeParksLocationDTO?
+}
+
+struct EntityChildrenResponse: Codable, Sendable {
+    var id: String
+    var name: String
+    var entityType: String
+    var children: [ChildEntityDTO]
+}
+
+struct ChildEntityDTO: Codable, Sendable {
+    var id: String
+    var name: String
+    var entityType: String
+    var parkId: String?
+    var location: ThemeParksLocationDTO?
 }
 
 struct LiveQueueDTO: Codable, Sendable {
@@ -98,6 +114,9 @@ enum ThemeParksMapper {
         let lightning = lightningLane(from: queue)
         let updated = ISO8601.parse(entity.lastUpdated)
         let image = ImageCatalog.record(for: entity.name)
+        let liveCoordinate = entity.location?.coordinate
+            ?? CoordinateCatalog.record(themeParksEntityID: entity.id)?.coordinate
+            ?? CoordinateCatalog.record(for: entity.name, park: park)?.coordinate
         return Ride(
             id: entity.id,
             name: entity.name,
@@ -118,8 +137,23 @@ enum ThemeParksMapper {
             queueTimesWaitMinutes: nil,
             winningSource: .themeParksWiki,
             wikipediaTitle: image?.wikipediaTitle,
-            fallbackImageURL: image?.fallbackURL
+            fallbackImageURL: image?.fallbackURL,
+            latitude: liveCoordinate?.latitude,
+            longitude: liveCoordinate?.longitude
         )
+    }
+
+    static func coordinates(from children: EntityChildrenResponse) -> [String: GeoCoordinate] {
+        var output: [String: GeoCoordinate] = [:]
+        for child in children.children {
+            guard child.entityType.uppercased() == "ATTRACTION" || child.entityType.uppercased() == "SHOW" else {
+                continue
+            }
+            if let coordinate = child.location?.coordinate {
+                output[child.id] = coordinate
+            }
+        }
+        return output
     }
 
     static func hours(from response: EntityScheduleResponse, park: ParkID, on day: String) -> ParkHours? {

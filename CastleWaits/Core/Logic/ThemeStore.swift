@@ -41,4 +41,5 @@ enum SettingsKeys {
     static let showThumbnails = "castlewaits.settings.showThumbnails"
     static let autoRefresh = "castlewaits.settings.autoRefresh"
     static let favorites = "castlewaits.favorites"
+    static let simulatedParkAnchor = "castlewaits.location.simulatedParkAnchor"
 }

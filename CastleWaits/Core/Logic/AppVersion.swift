@@ -1,8 +1,8 @@
 import Foundation
 
 enum AppVersion {
-    static let fallbackShortVersion = "1.0.3"
-    static let fallbackBuild = "1"
+    static let fallbackShortVersion = "1.1.0"
+    static let fallbackBuild = "11"
 
     static func display(shortVersion: String?, build: String?) -> String {
         let version = sanitized(shortVersion) ?? fallbackShortVersion

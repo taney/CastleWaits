@@ -1,7 +1,7 @@
 import Foundation
 
 enum RideThumbnailCacheConfig {
-    static let userAgent = "CastleWaits/1.0.3 (https://github.com/taney/CastleWaits)"
+    static let userAgent = "CastleWaits/1.1.0 (https://github.com/taney/CastleWaits)"
     static let folderName = "RideThumbnails"
     static let urlMapFileName = "url-map.json"
     static let imageIndexFileName = "image-index.json"

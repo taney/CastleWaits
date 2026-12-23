@@ -5,16 +5,16 @@
 <h1 align="center">CastleWaits for iOS</h1>
 
 <p align="center">
-  <img alt="Version 1.0.3" src="https://img.shields.io/badge/version-1.0.3-5b8cff">
-  <img alt="Tests 43/43 passing" src="https://img.shields.io/badge/unit%20tests-43%2F43%20passing-3ddcb0">
+  <img alt="Version 1.1.0" src="https://img.shields.io/badge/version-1.1.0-5b8cff">
+  <img alt="Tests 53/53 passing" src="https://img.shields.io/badge/unit%20tests-53%2F53%20passing-3ddcb0">
   <img alt="Platform iOS 17+" src="https://img.shields.io/badge/platform-iOS%2017%2B-1c274c">
   <img alt="iPhone Duo optimized" src="https://img.shields.io/badge/iPhone%20Duo-native%20layout-8b7cff">
 </p>
 
-**CastleWaits** is a fast, native SwiftUI companion for live ride wait times at **Disneyland Park** and **Disney California Adventure**. It puts everything you usually dig for in the official app into one scannable list: sort by wait time or name, group by height requirement across both parks, and see at a glance when a ride is **Down**, **Closed**, or under **Refurbishment**.
+**CastleWaits** is a fast, native SwiftUI companion for live ride wait times at **Disneyland Park** and **Disney California Adventure**. It puts everything you usually dig for in the official app into one scannable list and an interactive park map: sort by wait time, name, or walking time, group by height requirement across both parks, and see at a glance when a ride is **Down**, **Closed**, or under **Refurbishment**.
 
 - **Bundle ID:** `co.taney.castlewaits`
-- **Version:** `1.0.3`
+- **Version:** `1.1.0`
 - **Requires:** iOS 17 or later (iPhone and iPad)
 
 ---
@@ -25,14 +25,17 @@
 | **Release** | [CastleWaits v1.0.2 (build 6)](https://github.com/taney/CastleWaits/releases/tag/v1.0.2-b6) |
 | **Direct download** | [CastleWaits-v1.0.2-b6-unsigned.ipa](https://github.com/taney/CastleWaits/releases/download/v1.0.2-b6/CastleWaits-v1.0.2-b6-unsigned.ipa) (unsigned, 953,260 bytes) |
 | **Built with** | Xcode 27.1 (build 27A9275), iphoneos27.1 SDK |
-| **Unit tests** | 43/43 passing |
+| **Unit tests** | 53/53 passing |
 
 ---
 
 ## ✨ Features
 
 - **Both parks in one list** — switch between **Both Parks**, **Disneyland**, and **DCA**.
-- **Sort** by wait time (shortest or longest first), name, or status.
+- **Sort** by wait time (shortest or longest first), name, nearest / walk time, or status.
+- **Live walking times** on every ride row, using precise GPS and a pathway-adjusted walking estimate.
+- **Park Map tab** for Disneyland and DCA with live wait-time pins, park filters, Locate Me, and Standard / Hybrid / Imagery styles.
+- **Walking navigation** from your current location (or a simulated park pin) with MapKit walking routes, step-by-step guidance, and an Apple Maps handoff.
 - **Group by height requirement** across both parks, or by park, status, or no grouping.
 - **Rider-height filter** so families only see rides everyone can ride.
 - **Ride status badges** for **Operating**, **Down**, **Closed**, and **Refurbishment**.
@@ -45,7 +48,15 @@
 - **Native iPhone Duo layout** — full-bleed in all orientations. The unfolded inner screen uses a full-width header and a 2-column ride board; tapping a ride opens a detail sheet.
 - **Offline snapshot** bundled for previews and launches without a network connection.
 
-## 🆕 What's new in v1.0.3
+## 🆕 What's new in v1.1.0
+
+- Added a **Map** tab with an interactive Disneyland Resort map, color-coded wait-time pins, ride callouts, park focusing, Locate Me, and map style options.
+- Ride rows now show live walking time or off-site distance from your current location, plus a **Nearest / Walk Time** sort.
+- Tapping a ride or **Navigate** draws a walking route, ETA, and turn-by-turn guidance, with a compass/pathway fallback when MapKit cannot route an interior walkway.
+- Precise When-In-Use location (`kCLLocationAccuracyBest`, and BestForNavigation while guiding) plus a **Simulate Park Location** picker for Main Street Hub, Galaxy's Edge, and Buena Vista Street.
+- Attraction pins use ThemeParks.wiki coordinates when available, backed by a bundled entrance table for Disneyland Park and Disney California Adventure.
+
+## What's new in v1.0.3
 
 - Wait times refresh automatically on cold launch and whenever the app returns to the foreground (`scenePhase` becomes `.active`).
 - A 12-second debounce skips a second fetch only when a refresh is already running or one finished moments earlier, so launch and the first active scene do not double-fetch.
@@ -80,11 +91,14 @@ CastleWaits reads public JSON feeds directly from the device:
 
 - `https://api.themeparks.wiki/v1/destinations`
 - `https://api.themeparks.wiki/v1/entity/{id}/live`
+- `https://api.themeparks.wiki/v1/entity/{id}/children`
 - `https://api.themeparks.wiki/v1/entity/{id}/schedule`
 - `https://queue-times.com/parks/16/queue_times.json` (Disneyland Park)
 - `https://queue-times.com/parks/17/queue_times.json` (Disney California Adventure)
 
-Rides are matched by park and normalized name. The fresher standby wait and open/down status wins; ThemeParks.wiki supplies refurbishment, Single Rider, and Lightning Lane details when available. ETag / `If-None-Match` caching keeps refreshes light. Wait times refresh on launch, whenever the app returns to the foreground, and every 5 minutes while the app stays open.
+Rides are matched by park and normalized name. The fresher standby wait and open/down status wins; ThemeParks.wiki supplies refurbishment, Single Rider, Lightning Lane, and attraction coordinates when available. CastleWaits also reads `https://api.themeparks.wiki/v1/entity/{id}/children` for live latitude/longitude, then falls back to a bundled entrance-coordinate table. ETag / `If-None-Match` caching keeps refreshes light. Wait times refresh on launch, whenever the app returns to the foreground, and every 5 minutes while the app stays open.
+
+Walking times use a 1.25 m/s pace and a 1.28× pathway factor while you are in or near the resort. MapKit walking directions supply the route polyline and steps when Apple's pedestrian graph can reach the ride entrance.
 
 Ride thumbnails come from a curated Wikipedia / Wikimedia Commons map, loaded through `https://en.wikipedia.org/api/rest_v1/page/summary/<Article_Title>`. Cached thumbnails stay on disk for 30 days so the list remains usable on spotty park Wi-Fi or offline.
 
@@ -136,6 +150,9 @@ GitHub Actions ([`.github/workflows/ios.yml`](.github/workflows/ios.yml)) select
 ---
 
 ## 📝 Changelog
+
+### v1.1.0 (build 11)
+- Interactive Disneyland and DCA park map, live GPS walking times, nearest-ride sorting, and walking navigation with simulated park locations for off-site testing.
 
 ### v1.0.3
 - Refresh live wait times on launch and every foreground resume, with in-flight deduplication and a 12-second debounce.
