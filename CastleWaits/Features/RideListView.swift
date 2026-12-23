@@ -2,6 +2,7 @@ import SwiftUI
 
 struct RideListView: View {
     @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var location: ParkLocationController
     @Environment(\.castleTheme) private var theme
     @Binding var showFilters: Bool
     @State private var selectedRide: Ride?
@@ -14,6 +15,11 @@ struct RideListView: View {
                 header(wide: wide)
                 parkPicker
                 searchAndChips(wide: wide)
+                if location.shouldOfferSimulation {
+                    SimulateParkLocationBar()
+                        .padding(.horizontal, 16)
+                        .padding(.bottom, 8)
+                }
                 rideBoard(width: width)
                 footer
             }
@@ -25,6 +31,7 @@ struct RideListView: View {
                 RideDetailView(ride: ride)
             }
             .environmentObject(model)
+            .environmentObject(location)
             .environment(\.castleTheme, theme)
             .presentationDetents([.medium, .large])
             .presentationDragIndicator(.visible)
@@ -216,6 +223,7 @@ struct RideListView: View {
                             ForEach(section.rides) { ride in
                                 RideRowView(
                                     ride: ride,
+                                    walkLabel: model.walkLabel(for: ride),
                                     showThumbnail: model.showThumbnails,
                                     usesCardChrome: true,
                                     onSelect: { selectedRide = RideSelection.resolved(ride, in: model.snapshot.rides) }
@@ -229,6 +237,14 @@ struct RideListView: View {
             .padding(.bottom, 12)
         }
         .refreshable { await model.refresh(force: true) }
+        .modifier(RideListScrollPauseModifier())
+        .onChange(of: model.parkFilter) { _, _ in model.filtersDidChange() }
+        .onChange(of: model.statusFilter) { _, _ in model.filtersDidChange() }
+        .onChange(of: model.riderHeight) { _, _ in model.filtersDidChange() }
+        .onChange(of: model.sort) { _, _ in model.filtersDidChange() }
+        .onChange(of: model.grouping) { _, _ in model.filtersDidChange() }
+        .onChange(of: model.searchText) { _, _ in model.filtersDidChange() }
+        .onChange(of: model.showThumbnails) { _, _ in model.filtersDidChange() }
         .overlay {
             if model.sections.allSatisfy({ $0.rides.isEmpty }) {
                 ContentUnavailableView("No rides match", systemImage: "magnifyingglass", description: Text("Try another park, height, or search."))
@@ -292,6 +308,24 @@ private struct ChipFlowLayout: Layout {
             subview.place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(size))
             x += size.width + spacing
             rowHeight = max(rowHeight, size.height)
+        }
+    }
+}
+
+private struct RideListScrollPauseModifier: ViewModifier {
+    @EnvironmentObject private var model: AppModel
+
+    func body(content: Content) -> some View {
+        if #available(iOS 18.0, *) {
+            content.onScrollPhaseChange { _, phase in
+                model.setRideListScrolling(phase != .idle)
+            }
+        } else {
+            content.simultaneousGesture(
+                DragGesture(minimumDistance: 8)
+                    .onChanged { _ in model.setRideListScrolling(true) }
+                    .onEnded { _ in model.setRideListScrolling(false) }
+            )
         }
     }
 }

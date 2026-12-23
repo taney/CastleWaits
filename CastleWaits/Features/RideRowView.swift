@@ -4,6 +4,7 @@ struct RideRowView: View {
     @EnvironmentObject private var model: AppModel
     @Environment(\.castleTheme) private var theme
     var ride: Ride
+    var walkLabel: String? = nil
     var showThumbnail: Bool
     var usesCardChrome: Bool = false
     var onSelect: () -> Void
@@ -41,6 +42,12 @@ struct RideRowView: View {
                                 .font(.caption2)
                                 .foregroundStyle(theme.textSecondary)
                                 .lineLimit(1)
+                            if let walkLabel {
+                                Text(walkLabel)
+                                    .font(.caption2.weight(.semibold))
+                                    .foregroundStyle(theme.accentSoft)
+                                    .lineLimit(1)
+                            }
                         }
                     }
 
@@ -70,7 +77,10 @@ struct RideRowView: View {
     }
 
     private var accessibilitySummary: String {
-        "\(ride.name), \(ride.park.displayName), \(waitAccessibility)"
+        if let walkLabel {
+            return "\(ride.name), \(ride.park.displayName), \(waitAccessibility), \(walkLabel)"
+        }
+        return "\(ride.name), \(ride.park.displayName), \(waitAccessibility)"
     }
 
     private var waitAccessibility: String {

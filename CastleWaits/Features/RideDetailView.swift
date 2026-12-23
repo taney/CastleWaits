@@ -1,7 +1,9 @@
+import MapKit
 import SwiftUI
 
 struct RideDetailView: View {
     @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var location: ParkLocationController
     @Environment(\.castleTheme) private var theme
     @Environment(\.dismiss) private var dismiss
     var ride: Ride
@@ -15,6 +17,7 @@ struct RideDetailView: View {
             VStack(alignment: .leading, spacing: 16) {
                 hero
                 titleBlock
+                navigationCard
                 statusCard
                 queueCard
                 heightCard
@@ -40,6 +43,12 @@ struct RideDetailView: View {
                 .accessibilityLabel(model.favorites.contains(liveRide.id) ? "Unpin favorite" : "Pin favorite")
             }
         }
+        .task {
+            model.previewNavigation(to: liveRide, origin: location.effectiveFix?.coordinate)
+        }
+        .onChange(of: location.effectiveFix) { _, fix in
+            model.updateLocation(fix)
+        }
     }
 
     private var hero: some View {
@@ -62,6 +71,82 @@ struct RideDetailView: View {
                 .foregroundStyle(theme.textPrimary)
             Text("\(liveRide.park.displayName) · \(liveRide.land)")
                 .foregroundStyle(theme.textSecondary)
+        }
+    }
+
+    private var navigationCard: some View {
+        card("How to get there") {
+            if let destination = CoordinateCatalog.coordinate(for: liveRide) {
+                Map(position: .constant(detailCamera(destination: destination))) {
+                    if let origin = location.effectiveFix?.coordinate {
+                        Annotation("You", coordinate: origin.clCoordinate) {
+                            Circle()
+                                .fill(theme.accent)
+                                .frame(width: 12, height: 12)
+                                .overlay(Circle().stroke(.white, lineWidth: 2))
+                        }
+                    }
+                    Annotation(liveRide.name, coordinate: destination.clCoordinate) {
+                        RideWaitPin(ride: liveRide, selected: true)
+                    }
+                    if let route = model.navigation.route, model.navigation.rideID == liveRide.id, route.coordinates.count >= 2 {
+                        MapPolyline(coordinates: route.coordinates.map(\.clCoordinate))
+                            .stroke(theme.accent, lineWidth: 4)
+                    }
+                }
+                .mapStyle(.standard(pointsOfInterest: .excludingAll))
+                .frame(height: 220)
+                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .allowsHitTesting(false)
+            }
+
+            labeled("Walking time", model.walkLabel(for: liveRide) ?? "Enable location or simulate a park pin")
+            if let estimate = model.walkEstimate(for: liveRide) {
+                labeled("Distance", WalkingEstimator.formatDistance(estimate.distanceMeters))
+            }
+            if location.effectiveFix?.isSimulated == true {
+                labeled("Starting from", location.simulatedAnchor.title)
+            }
+
+            if let route = model.navigation.route, model.navigation.rideID == liveRide.id {
+                if route.isFallback {
+                    Text("Apple Maps could not route this interior walkway, so CastleWaits is using compass and pathway guidance.")
+                        .font(.caption)
+                        .foregroundStyle(theme.textSecondary)
+                }
+                ForEach(route.steps) { step in
+                    HStack(alignment: .top, spacing: 8) {
+                        Image(systemName: "figure.walk")
+                            .foregroundStyle(theme.accentSoft)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(step.instruction)
+                                .foregroundStyle(theme.textPrimary)
+                            Text(WalkingEstimator.formatDistance(step.distanceMeters))
+                                .font(.caption)
+                                .foregroundStyle(theme.textSecondary)
+                        }
+                    }
+                    .font(.subheadline)
+                }
+            }
+
+            HStack {
+                Button(model.navigation.isActive && model.navigation.rideID == liveRide.id ? "End Navigation" : "Navigate") {
+                    if model.navigation.isActive && model.navigation.rideID == liveRide.id {
+                        model.endNavigation()
+                    } else {
+                        model.startNavigation(to: liveRide, origin: location.effectiveFix?.coordinate)
+                        dismiss()
+                    }
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(theme.accent)
+
+                Button("Open in Apple Maps") {
+                    openInAppleMaps()
+                }
+                .buttonStyle(.bordered)
+            }
         }
     }
 
@@ -165,5 +250,39 @@ struct RideDetailView: View {
                 .foregroundStyle(theme.textPrimary)
         }
         .font(.subheadline)
+    }
+
+    private func detailCamera(destination: GeoCoordinate) -> MapCameraPosition {
+        if let origin = location.effectiveFix?.coordinate {
+            let center = CLLocationCoordinate2D(
+                latitude: (origin.latitude + destination.latitude) / 2,
+                longitude: (origin.longitude + destination.longitude) / 2
+            )
+            return .region(MKCoordinateRegion(center: center, span: MKCoordinateSpan(latitudeDelta: 0.012, longitudeDelta: 0.012)))
+        }
+        return .region(
+            MKCoordinateRegion(
+                center: destination.clCoordinate,
+                span: MKCoordinateSpan(latitudeDelta: 0.008, longitudeDelta: 0.008)
+            )
+        )
+    }
+
+    private func openInAppleMaps() {
+        guard let destination = CoordinateCatalog.coordinate(for: liveRide) else { return }
+        let destinationItem = MKMapItem(placemark: MKPlacemark(coordinate: destination.clCoordinate))
+        destinationItem.name = liveRide.name
+        if let origin = location.effectiveFix?.coordinate {
+            let source = MKMapItem(placemark: MKPlacemark(coordinate: origin.clCoordinate))
+            source.name = location.effectiveFix?.isSimulated == true ? location.simulatedAnchor.title : "Current Location"
+            MKMapItem.openMaps(
+                with: [source, destinationItem],
+                launchOptions: [MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeWalking]
+            )
+        } else {
+            destinationItem.openInMaps(launchOptions: [
+                MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeWalking
+            ])
+        }
     }
 }

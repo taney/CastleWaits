@@ -40,7 +40,7 @@ final class APIClientCacheTests: XCTestCase {
         XCTAssertNil(StubURLProtocol.lastRequest?.value(forHTTPHeaderField: "If-None-Match"))
         XCTAssertEqual(
             StubURLProtocol.lastRequest?.value(forHTTPHeaderField: "User-Agent"),
-            "CastleWaits/1.0.3 (iOS wait times)"
+            "CastleWaits/1.1.0 (iOS wait times)"
         )
 
         let second = try await client.getData(url: url)

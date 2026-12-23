@@ -112,6 +112,8 @@ enum DualSourceMerger {
         result.themeParksStatus = themeParks.status
         result.themeParksWaitMinutes = themeParks.standbyWaitMinutes
         result.themeParksLastUpdated = tpwDate
+        result.latitude = themeParks.latitude ?? result.latitude
+        result.longitude = themeParks.longitude ?? result.longitude
         return result
     }
 

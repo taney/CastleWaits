@@ -160,6 +160,12 @@ struct Ride: Identifiable, Hashable, Sendable {
     var wikipediaTitle: String?
     var fallbackImageURL: URL?
     var isFavorite: Bool = false
+    var latitude: Double? = nil
+    var longitude: Double? = nil
+
+    var coordinate: GeoCoordinate? {
+        CoordinateCatalog.coordinate(for: self)
+    }
 
     var matchKey: String {
         "\(park.rawValue)|\(NameNormalizer.normalize(name))"
@@ -220,6 +226,7 @@ enum RideSort: String, CaseIterable, Identifiable, Hashable, Sendable {
     case waitAscending
     case waitDescending
     case nameAscending
+    case walkTimeAscending
     case status
 
     var id: String { rawValue }
@@ -229,6 +236,7 @@ enum RideSort: String, CaseIterable, Identifiable, Hashable, Sendable {
         case .waitAscending: return "Wait Time (Shortest → Longest)"
         case .waitDescending: return "Wait Time (Longest → Shortest)"
         case .nameAscending: return "Name (A → Z)"
+        case .walkTimeAscending: return "Nearest / Walk Time"
         case .status: return "Status (Operating first)"
         }
     }

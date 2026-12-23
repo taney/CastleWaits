@@ -6,6 +6,8 @@ enum SnapshotLoader {
         async let resortLiveTask = optional { try await client.fetchThemeParksLive(entityID: ThemeParksIDs.resortDestination) }
         async let dlLiveTask = optional { try await client.fetchThemeParksLive(entityID: ThemeParksIDs.disneylandPark) }
         async let dcaLiveTask = optional { try await client.fetchThemeParksLive(entityID: ThemeParksIDs.californiaAdventure) }
+        async let dlChildrenTask = optional { try await client.fetchThemeParksChildren(entityID: ThemeParksIDs.disneylandPark) }
+        async let dcaChildrenTask = optional { try await client.fetchThemeParksChildren(entityID: ThemeParksIDs.californiaAdventure) }
         async let dlScheduleTask = optional { try await client.fetchThemeParksSchedule(entityID: ThemeParksIDs.disneylandPark) }
         async let dcaScheduleTask = optional { try await client.fetchThemeParksSchedule(entityID: ThemeParksIDs.californiaAdventure) }
         async let qtDLTask = optional { try await client.fetchQueueTimes(parkID: 16) }
@@ -17,6 +19,8 @@ enum SnapshotLoader {
         let resortLive = await resortLiveTask
         let dlLive = await dlLiveTask
         let dcaLive = await dcaLiveTask
+        let dlChildren = await dlChildrenTask
+        let dcaChildren = await dcaChildrenTask
         let dlSchedule = await dlScheduleTask
         let dcaSchedule = await dcaScheduleTask
         let qtDL = await qtDLTask
@@ -65,6 +69,15 @@ enum SnapshotLoader {
             rides = DualSourceMerger.merge(themeParksRides: [], queueTimesRecords: queueRecords)
         }
 
+        var liveCoordinates: [String: GeoCoordinate] = [:]
+        if let dlChildren {
+            liveCoordinates.merge(ThemeParksMapper.coordinates(from: dlChildren)) { _, new in new }
+        }
+        if let dcaChildren {
+            liveCoordinates.merge(ThemeParksMapper.coordinates(from: dcaChildren)) { _, new in new }
+        }
+        let locatedRides = CoordinateResolver.attaching(rides, liveByEntityID: liveCoordinates)
+
         let day = ISO8601.todayInPark(now: now)
         var hours: [ParkHours] = []
         if let dlSchedule, let item = ThemeParksMapper.hours(from: dlSchedule, park: .disneyland, on: day) {
@@ -85,7 +98,7 @@ enum SnapshotLoader {
         }
 
         return ParkSnapshot(
-            rides: rides.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending },
+            rides: locatedRides.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending },
             hours: hours,
             fetchedAt: now,
             sourceTimestamps: SourceTimestamps(themeParksWiki: tpwStamp, queueTimes: qtStamp),
@@ -162,7 +175,9 @@ enum SampleSnapshot {
             records.append(contentsOf: QueueTimesMapper.records(from: response, park: .californiaAdventure))
         }
         guard !themeParksRides.isEmpty || !records.isEmpty else { return nil }
-        let rides = DualSourceMerger.merge(themeParksRides: themeParksRides, queueTimesRecords: records)
+        let rides = CoordinateResolver.attaching(
+            DualSourceMerger.merge(themeParksRides: themeParksRides, queueTimesRecords: records)
+        )
         var hours: [ParkHours] = []
         let day = ISO8601.todayInPark()
         if let dlSched, let schedule = try? decoder.decode(EntityScheduleResponse.self, from: dlSched),
